@@ -1,0 +1,1887 @@
+<title>รุ่นทาง — เส้นทางอาชีพที่ไม่ใช่การเดา</title>
+<style>
+  :root{
+    --bg:#F3F1E7;
+    --bg-alt:#ECE8D9;
+    --card:#FBF9F2;
+    --ink:#20261F;
+    --ink-soft:#565C51;
+    --ink-faint:#8A8F7F;
+    --line:#D9D4C2;
+    --route:#2F6F5E;
+    --route-ink:#F5F7F0;
+    --route-soft:#E3EEE8;
+    --amber:#C9862B;
+    --amber-soft:#F6E8D2;
+    --radius-s:10px;
+    --radius-m:18px;
+    --radius-pill:999px;
+    --shadow:0 1px 2px rgba(32,38,31,.05), 0 14px 30px -18px rgba(32,38,31,.35);
+    --font:'Leelawadee UI','Noto Sans Thai UI','Noto Sans Thai','Thonburi',Tahoma,system-ui,-apple-system,'Segoe UI',sans-serif;
+    --maxw:600px;
+    --dur:.35s;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10150F; --bg-alt:#161C13; --card:#151B12;
+      --ink:#ECE7D8; --ink-soft:#B7BBA9; --ink-faint:#7B8072;
+      --line:#2B3227; --route:#63B398; --route-ink:#0D1712; --route-soft:#1C2A22;
+      --amber:#E7AD5C; --amber-soft:#2D2417;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -18px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10150F; --bg-alt:#161C13; --card:#151B12;
+    --ink:#ECE7D8; --ink-soft:#B7BBA9; --ink-faint:#7B8072;
+    --line:#2B3227; --route:#63B398; --route-ink:#0D1712; --route-soft:#1C2A22;
+    --amber:#E7AD5C; --amber-soft:#2D2417;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -18px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#F3F1E7; --bg-alt:#ECE8D9; --card:#FBF9F2;
+    --ink:#20261F; --ink-soft:#565C51; --ink-faint:#8A8F7F;
+    --line:#D9D4C2; --route:#2F6F5E; --route-ink:#F5F7F0; --route-soft:#E3EEE8;
+    --amber:#C9862B; --amber-soft:#F6E8D2;
+    --shadow:0 1px 2px rgba(32,38,31,.05), 0 14px 30px -18px rgba(32,38,31,.35);
+  }
+  :root{ --danger:#B3452F; }
+  @media (prefers-color-scheme: dark){ :root{ --danger:#E27A5E; } }
+  :root[data-theme="dark"]{ --danger:#E27A5E; }
+  :root[data-theme="light"]{ --danger:#B3452F; }
+
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  html{-webkit-text-size-adjust:100%;}
+  @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+  .page{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ text-wrap:balance; margin:0; font-weight:800; letter-spacing:-.01em; }
+  p{ margin:0; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 22px; }
+  @media (min-width:760px){ .wrap{ max-width:680px; } }
+
+  .fig-num{ font-variant-numeric:tabular-nums; }
+
+  /* ---------- nav ---------- */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 22px; max-width:var(--maxw); margin:0 auto;
+  }
+  @media (min-width:760px){ .nav{ max-width:680px; } }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand svg{ width:26px; height:26px; }
+  .brand-name{ font-weight:800; font-size:1.05rem; }
+  .nav-cta{
+    font-size:.85rem; font-weight:700; color:var(--route);
+    text-decoration:none; border:1.5px solid var(--route); border-radius:var(--radius-pill);
+    padding:7px 14px; white-space:nowrap;
+  }
+  .nav-cta:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .nav-actions{ display:flex; align-items:center; gap:10px; }
+  .profile-btn{
+    width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line);
+    background:var(--card); color:var(--ink-soft); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex:0 0 auto;
+  }
+  .profile-btn:hover{ border-color:var(--route); color:var(--route); }
+  .profile-btn:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:26px 0 40px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--route-soft); color:var(--route);
+    font-size:.78rem; font-weight:700; letter-spacing:.03em;
+    padding:6px 12px; border-radius:var(--radius-pill); margin-bottom:20px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--route); }
+  .hero h1{ font-size:1.9rem; line-height:1.28; }
+  @media (min-width:540px){ .hero h1{ font-size:2.4rem; } }
+  .hero h1 .muted{ display:block; font-weight:600; color:var(--ink-soft); font-size:.62em; margin-bottom:6px; }
+  .hero h1 .pop{ color:var(--route); }
+  .hero p.sub{ margin-top:16px; font-size:1rem; color:var(--ink-soft); max-width:46ch; }
+  .hero-actions{ margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn-primary{
+    background:var(--route); color:var(--route-ink); border:none;
+    font-family:inherit; font-weight:800; font-size:.98rem;
+    padding:14px 24px; border-radius:var(--radius-pill); cursor:pointer;
+    box-shadow:var(--shadow); transition:transform var(--dur) ease;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); }
+  .btn-primary:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+  .hero-hint{ font-size:.8rem; color:var(--ink-faint); }
+
+  .stat-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
+  .stat-chip{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:12px 14px; flex:1 1 170px; box-shadow:var(--shadow);
+  }
+  .stat-chip .n{ font-size:1.35rem; font-weight:800; color:var(--route); }
+  .stat-chip .l{ font-size:.76rem; color:var(--ink-faint); margin-top:2px; }
+
+  /* ---------- trail connector ---------- */
+  .trail{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:26px 0 6px; opacity:.9;
+  }
+  .trail svg{ height:34px; width:14px; }
+  .trail-tag{
+    font-size:.74rem; font-weight:700; letter-spacing:.04em; color:var(--ink-faint);
+    background:var(--bg-alt); padding:4px 11px; border-radius:var(--radius-pill);
+    border:1px solid var(--line);
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* ---------- insight section ---------- */
+  section{ padding:8px 0 46px; }
+  .section-head{ margin-bottom:20px; }
+  .section-head h2{ font-size:1.45rem; }
+  .section-head p{ color:var(--ink-soft); margin-top:8px; font-size:.94rem; }
+  .quote-grid{ display:flex; flex-direction:column; gap:12px; }
+  .quote-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:16px 18px; box-shadow:var(--shadow);
+  }
+  .quote-card q{ font-size:1.02rem; font-style:normal; font-weight:700; quotes:none; }
+  .quote-card .meta{ margin-top:8px; font-size:.78rem; color:var(--ink-faint); }
+  .source-note{ margin-top:14px; font-size:.76rem; color:var(--ink-faint); }
+
+  /* ---------- differentiation ---------- */
+  .compare{ display:flex; flex-direction:column; gap:10px; }
+  .compare-row{
+    display:grid; grid-template-columns:1fr; gap:8px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:16px 18px; box-shadow:var(--shadow);
+  }
+  .compare-row.win{ border-color:var(--route); background:var(--route-soft); }
+  .compare-row .who{ font-weight:800; font-size:.95rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .compare-row.win .who{ color:var(--route); }
+  .compare-row .what{ color:var(--ink-soft); font-size:.9rem; }
+  .compare-row.win .what{ color:var(--ink); }
+  .badge-win{ font-size:.68rem; font-weight:800; background:var(--route); color:var(--route-ink); padding:2px 8px; border-radius:var(--radius-pill); }
+
+  /* ---------- belief strip ---------- */
+  .belief{
+    background:var(--route); color:var(--route-ink);
+    padding:52px 0; text-align:left;
+  }
+  .belief .wrap{ display:flex; flex-direction:column; gap:14px; }
+  .belief h2{ font-size:1.55rem; line-height:1.4; color:var(--route-ink); }
+  @media (min-width:540px){ .belief h2{ font-size:1.9rem; } }
+  .belief .who{ font-size:.85rem; opacity:.85; font-weight:700; }
+
+  /* ---------- quiz ---------- */
+  .quiz-wrap{ padding-top:10px; }
+  .quiz-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:22px 20px 24px; box-shadow:var(--shadow); position:relative;
+  }
+  .quiz-intro h2{ font-size:1.4rem; }
+  .quiz-intro p{ color:var(--ink-soft); margin-top:10px; font-size:.94rem; }
+  .quiz-intro .facts{ display:flex; gap:16px; margin:18px 0 22px; flex-wrap:wrap; }
+  .quiz-intro .facts div{ font-size:.82rem; color:var(--ink-faint); }
+  .quiz-intro .facts b{ display:block; color:var(--ink); font-size:1rem; }
+  .intake-label{ display:block; font-size:.8rem; font-weight:700; color:var(--ink-soft); margin-top:18px; margin-bottom:8px; }
+  .intake-note{ font-size:.76rem; color:var(--ink-faint); margin-top:8px; line-height:1.6; }
+  .send-status{
+    display:flex; align-items:center; gap:8px; font-size:.8rem; color:var(--ink-faint);
+    background:var(--bg-alt); border-radius:var(--radius-s); padding:9px 12px; margin-top:14px;
+  }
+  .send-status .dot{ width:7px; height:7px; border-radius:50%; background:var(--ink-faint); flex:0 0 auto; }
+  .send-status.sent{ color:var(--route); background:var(--route-soft); }
+  .send-status.sent .dot{ background:var(--route); }
+  .send-status.pending .dot{ animation:pulse-dot 1s ease-in-out infinite; }
+  @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  @media (prefers-reduced-motion: reduce){ .send-status.pending .dot{ animation:none; } }
+
+  .progress-row{ display:flex; align-items:center; gap:3px; margin-bottom:14px; flex-wrap:wrap; }
+  .progress-row .seg{ flex:1 1 auto; min-width:8px; height:4px; border-radius:2px; background:var(--line); overflow:hidden; }
+  .progress-row .seg i{ display:block; height:100%; width:0%; background:var(--route); transition:width var(--dur) ease; }
+  .progress-row .seg.done i{ width:100%; }
+  .progress-row .seg.active i{ width:55%; }
+  .stage-tag{
+    display:inline-block; font-size:.72rem; font-weight:800; color:var(--amber);
+    background:var(--amber-soft); padding:3px 10px; border-radius:var(--radius-pill); margin-bottom:10px;
+  }
+
+  .q-eyebrow{ font-size:.78rem; font-weight:700; color:var(--route); letter-spacing:.03em; }
+  .q-text{ font-size:1.2rem; font-weight:800; margin-top:8px; line-height:1.42; }
+  .opt-list{ display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .opt{
+    display:flex; align-items:center; gap:12px; text-align:right;
+    width:100%; background:var(--bg-alt); border:1.5px solid var(--line);
+    border-radius:var(--radius-m); padding:13px 16px; cursor:pointer;
+    font-family:inherit; font-size:.95rem; color:var(--ink); text-align:left;
+    transition:border-color var(--dur), background var(--dur), transform .15s;
+  }
+  .opt .letter{
+    flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.78rem; font-weight:800; background:var(--card); border:1.5px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .opt:hover{ border-color:var(--route); }
+  .opt:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .opt.selected{ border-color:var(--route); background:var(--route-soft); transform:scale(.99); }
+  .opt.selected .letter{ background:var(--route); border-color:var(--route); color:var(--route-ink); }
+
+  .btn-back{
+    background:none; border:none; color:var(--ink-faint); font-family:inherit;
+    font-size:.85rem; font-weight:700; cursor:pointer; padding:6px 2px; margin-bottom:6px;
+  }
+  .btn-back:disabled{ visibility:hidden; }
+  .btn-back:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+  /* ---------- result card ---------- */
+  .result-card{ display:none; }
+  .result-card.show{ display:block; }
+  .result-eyebrow{
+    display:inline-block; background:var(--route-soft); color:var(--route);
+    font-size:.76rem; font-weight:800; padding:5px 12px; border-radius:var(--radius-pill);
+  }
+  .result-title{ font-size:1.5rem; margin-top:12px; }
+  .result-hedge{ font-size:.76rem; color:var(--ink-faint); margin-top:10px; }
+
+  .divider{ border:none; border-top:1.5px dashed var(--line); margin:24px 0; }
+
+  /* ---- RIASEC chart ---- */
+  .chart-h{ font-size:.98rem; font-weight:800; }
+  .chart-sub{ font-size:.78rem; color:var(--ink-faint); margin-top:2px; }
+  .chart{ display:flex; flex-direction:column; gap:11px; margin-top:16px; }
+  .chart-row{ display:grid; grid-template-columns:1fr auto; gap:8px 10px; align-items:center; }
+  .chart-row .lbl{ font-size:.86rem; font-weight:700; grid-column:1; }
+  .chart-row .val{ font-size:.86rem; font-weight:800; color:var(--route); grid-column:2; }
+  .chart-row .track{ grid-column:1 / -1; height:10px; border-radius:5px; background:var(--bg-alt); overflow:hidden; }
+  .chart-row .track i{ display:block; height:100%; border-radius:5px; background:var(--route); width:0%; transition:width .6s ease; }
+  .chart-row.top .lbl{ color:var(--route); }
+  .chart-row .strongest{
+    font-size:.66rem; font-weight:800; color:var(--route); background:var(--route-soft);
+    padding:1px 8px; border-radius:var(--radius-pill); margin-left:6px;
+  }
+
+  /* ---- insight list ---- */
+  .insight-h{ font-size:.98rem; font-weight:800; }
+  .insight-list{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .insight-list li{ display:flex; gap:10px; font-size:.9rem; color:var(--ink-soft); line-height:1.55; }
+  .insight-list li::before{
+    content:""; flex:0 0 auto; width:7px; height:7px; border-radius:50%; background:var(--amber); margin-top:7px;
+  }
+  .insight-list b{ color:var(--ink); }
+
+  /* ---- top-3 career accordion ---- */
+  .career-h{ font-size:1.05rem; font-weight:800; }
+  .career-sub{ font-size:.8rem; color:var(--ink-faint); margin-top:4px; }
+  .career-list{ display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  details.career-card{
+    background:var(--bg-alt); border:1.5px solid var(--line); border-radius:var(--radius-m);
+    overflow:hidden;
+  }
+  details.career-card[open]{ border-color:var(--route); }
+  details.career-card summary{
+    list-style:none; cursor:pointer; padding:15px 16px; display:flex; align-items:center; gap:12px;
+  }
+  details.career-card summary::-webkit-details-marker{ display:none; }
+  details.career-card summary:focus-visible{ outline:2px solid var(--amber); outline-offset:-2px; }
+  .rank-badge{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--route); color:var(--route-ink);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem;
+  }
+  .summary-body{ flex:1 1 auto; min-width:0; }
+  .summary-title{ font-weight:800; font-size:.98rem; }
+  .summary-sub{ font-size:.78rem; color:var(--ink-faint); margin-top:2px; }
+  .match-track{ height:5px; border-radius:3px; background:var(--line); margin-top:8px; overflow:hidden; max-width:220px; }
+  .match-track i{ display:block; height:100%; background:var(--amber); border-radius:3px; }
+  .chev{ flex:0 0 auto; color:var(--ink-faint); transition:transform var(--dur); }
+  details[open] .chev{ transform:rotate(180deg); }
+
+  .career-body{ padding:0 16px 20px; }
+  .career-body .market-row{ display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .market-chip{ flex:1 1 130px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-s); padding:9px 11px; }
+  .market-chip .k{ font-size:.68rem; color:var(--ink-faint); font-weight:700; letter-spacing:.02em; }
+  .market-chip .v{ font-size:.92rem; font-weight:800; margin-top:2px; }
+
+  .skill-block-h{ font-size:.82rem; font-weight:800; margin-top:16px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip{
+    font-size:.78rem; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-pill);
+    padding:5px 11px; color:var(--ink-soft);
+  }
+  .chip.soft{ border-style:dashed; }
+
+  .example-block{ margin-top:14px; font-size:.85rem; color:var(--ink-soft); line-height:1.65; }
+  .example-block b{ display:block; color:var(--ink); font-size:.8rem; font-weight:800; margin-bottom:3px; }
+
+  .skillmap-h{ font-size:.9rem; font-weight:800; margin-top:16px; }
+  .skillmap{ display:flex; flex-direction:column; gap:0; margin-top:12px; }
+  .skillmap .row{ display:flex; gap:12px; padding:9px 0; position:relative; }
+  .skillmap .row:not(:last-child)::after{
+    content:""; position:absolute; left:8px; top:24px; bottom:-3px; width:1.5px; background:var(--line);
+  }
+  .skillmap .node{ flex:0 0 auto; width:16px; height:16px; border-radius:50%; background:var(--route); margin-top:2px; z-index:1; }
+  .skillmap .tlabel{ font-size:.7rem; font-weight:800; color:var(--route); }
+  .skillmap .ttext{ font-size:.85rem; color:var(--ink-soft); margin-top:2px; }
+
+  .firststep{ background:var(--amber-soft); border-radius:var(--radius-s); padding:13px 15px; margin-top:16px; }
+  .firststep .h{ font-size:.78rem; font-weight:800; color:var(--amber); }
+  .firststep p{ font-size:.87rem; margin-top:5px; color:var(--ink); }
+
+  .result-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .btn-secondary{
+    background:none; border:1.5px solid var(--line); color:var(--ink);
+    font-family:inherit; font-weight:700; font-size:.88rem;
+    padding:11px 18px; border-radius:var(--radius-pill); cursor:pointer;
+  }
+  .btn-secondary:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .pdpa{ font-size:.74rem; color:var(--ink-faint); margin-top:16px; line-height:1.6; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:40px 0 60px; text-align:left; }
+  footer .end-tag{ font-size:.76rem; color:var(--ink-faint); font-weight:700; }
+  footer .belief-echo{ font-size:.92rem; color:var(--ink-soft); margin-top:8px; font-weight:700; }
+  footer .disclaimer{ font-size:.76rem; color:var(--ink-faint); margin-top:18px; max-width:52ch; line-height:1.7; }
+
+  /* ---------- "view full skill map" trigger on each career card ---------- */
+  .btn-mindmap{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    margin-top:18px; background:var(--route-soft); color:var(--route); border:1.5px dashed var(--route);
+    font-family:inherit; font-weight:800; font-size:.86rem; padding:12px 14px;
+    border-radius:var(--radius-m); cursor:pointer;
+  }
+  .btn-mindmap:hover{ background:var(--route); color:var(--route-ink); }
+  .btn-mindmap:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+  /* ---------- full-page mind map ---------- */
+  .mindmap-page{
+    position:fixed; inset:0; z-index:50; background:var(--bg);
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    opacity:0; visibility:hidden; transform:translateY(14px);
+    transition:opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+  }
+  .mindmap-page.open{
+    opacity:1; visibility:visible; transform:none;
+    transition:opacity .28s ease, transform .28s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ .mindmap-page{ transition:none; } }
+  .page.locked{ overflow:hidden; height:100vh; }
+
+  .mm-topbar{
+    position:sticky; top:0; z-index:2; background:var(--bg);
+    border-bottom:1px solid var(--line); padding:14px 20px; display:flex; align-items:center; gap:12px;
+  }
+  .mm-back{
+    background:none; border:1.5px solid var(--line); color:var(--ink); font-family:inherit;
+    font-weight:700; font-size:.85rem; padding:8px 14px; border-radius:var(--radius-pill); cursor:pointer;
+    flex:0 0 auto;
+  }
+  .mm-back:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .mm-topbar-title{ font-size:.85rem; font-weight:800; color:var(--ink-soft); }
+
+  .mm-body{ max-width:var(--maxw); margin:0 auto; padding:26px 22px 60px; }
+  @media (min-width:760px){ .mm-body{ max-width:680px; } }
+
+  .mm-hub{
+    background:var(--route); color:var(--route-ink); border-radius:var(--radius-m);
+    padding:20px 20px; text-align:center; box-shadow:var(--shadow);
+  }
+  .mm-hub .eyebrow2{ font-size:.72rem; font-weight:700; opacity:.85; letter-spacing:.04em; }
+  .mm-hub h2{ color:var(--route-ink); font-size:1.3rem; margin-top:6px; }
+  .mm-hub .mm-hub-stats{ display:flex; justify-content:center; gap:16px; margin-top:14px; flex-wrap:wrap; }
+  .mm-hub .mm-hub-stats div{ font-size:.72rem; opacity:.9; }
+  .mm-hub .mm-hub-stats b{ display:block; font-size:.92rem; font-weight:800; }
+
+  .mm-trunk{ width:2px; height:26px; background:var(--line); margin:0 auto; }
+
+  .mm-branch{ margin-top:8px; }
+  .mm-branch-head{ display:flex; align-items:center; gap:10px; }
+  .mm-branch-dot{ width:12px; height:12px; border-radius:50%; background:var(--amber); flex:0 0 auto; }
+  .mm-branch-head h3{ font-size:1rem; }
+  .mm-branch-count{ font-size:.72rem; color:var(--ink-faint); font-weight:700; }
+
+  .mm-leaves{
+    display:flex; flex-direction:column; gap:8px; margin:12px 0 30px 21px;
+    border-left:1.5px dashed var(--line); padding-left:18px;
+  }
+  .mm-leaf-block{ }
+  .mm-leaf{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius-m);
+    padding:12px 14px; cursor:pointer; font-family:inherit; font-size:.9rem; color:var(--ink); font-weight:700;
+    transition:border-color var(--dur), background var(--dur);
+  }
+  .mm-leaf:hover{ border-color:var(--route); }
+  .mm-leaf:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .mm-leaf .play-dot{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--route-soft); color:var(--route);
+    display:flex; align-items:center; justify-content:center; font-size:.7rem;
+  }
+  .mm-leaf[aria-expanded="true"]{ border-color:var(--route); background:var(--route-soft); }
+  .mm-leaf[aria-expanded="true"] .play-dot{ background:var(--route); color:var(--route-ink); }
+
+  .mm-leaf-panel{ display:none; margin-top:8px; }
+  .mm-leaf-panel.open{ display:block; }
+  .mm-video{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius-m);
+    padding:14px; box-shadow:var(--shadow);
+  }
+  .mm-thumb{
+    height:110px; border-radius:var(--radius-s);
+    background:linear-gradient(135deg, var(--route-soft), var(--amber-soft));
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .mm-thumb .playbtn{
+    width:46px; height:46px; border-radius:50%; background:var(--card); border:1.5px solid var(--route);
+    display:flex; align-items:center; justify-content:center; color:var(--route); font-size:1.1rem;
+    box-shadow:var(--shadow);
+  }
+  .mm-thumb .soon-tag{
+    position:absolute; bottom:8px; right:8px; font-size:.62rem; font-weight:800;
+    background:var(--card); color:var(--ink-faint); padding:2px 8px; border-radius:var(--radius-pill);
+    border:1px solid var(--line);
+  }
+  .mm-video-title{ font-size:.9rem; font-weight:800; margin-top:12px; }
+  .mm-video-desc{ font-size:.83rem; color:var(--ink-soft); margin-top:5px; line-height:1.6; }
+  .mm-video-learn{
+    margin-top:10px; font-size:.8rem; color:var(--ink); background:var(--bg-alt);
+    border-radius:var(--radius-s); padding:9px 11px; line-height:1.6;
+  }
+  .mm-video-learn b{ color:var(--route); }
+
+  /* ---------- radar chart ---------- */
+  .radar-wrap{ display:flex; justify-content:center; margin-top:10px; }
+  .radar-svg{ width:100%; max-width:300px; height:auto; display:block; }
+  .radar-ring{ fill:none; stroke:var(--line); stroke-width:1; }
+  .radar-axis{ stroke:var(--line); stroke-width:1; }
+  .radar-fill{
+    fill:var(--route); fill-opacity:.24; stroke:var(--route); stroke-width:2; stroke-linejoin:round;
+    transform-origin:130px 130px; transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  @media (prefers-reduced-motion: reduce){ .radar-fill{ transition:none; } }
+  .radar-dot{ fill:var(--route); }
+  .radar-dot.top{ fill:var(--amber); }
+  .radar-label{ font-size:12px; font-weight:800; fill:var(--ink-soft); }
+  .radar-label.top{ fill:var(--amber); }
+  .radar-legend{ display:flex; flex-direction:column; gap:6px; margin-top:18px; }
+  .radar-legend-row{
+    display:flex; justify-content:space-between; font-size:.84rem; color:var(--ink-soft);
+    padding:7px 11px; border-radius:var(--radius-s); background:var(--bg-alt);
+  }
+  .radar-legend-row.top{ background:var(--route-soft); color:var(--route); font-weight:800; }
+  .radar-legend-row span:last-child{ font-weight:800; }
+
+  /* ---------- save-as-profile row ---------- */
+  .save-row{ margin-top:14px; background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius-m); padding:14px; }
+  .save-input{
+    width:100%; font-family:inherit; font-size:.9rem; padding:10px 12px;
+    border:1.5px solid var(--line); border-radius:var(--radius-s); background:var(--card); color:var(--ink);
+  }
+  .save-input:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; }
+  .save-row-actions{ display:flex; gap:8px; margin-top:10px; }
+  .save-hint{ font-size:.8rem; color:var(--route); margin-top:9px; font-weight:700; }
+
+  /* ---------- profile page ---------- */
+  .profile-page-note{
+    font-size:.8rem; color:var(--ink-faint); background:var(--bg-alt); border-radius:var(--radius-s);
+    padding:10px 12px; line-height:1.6; margin-bottom:18px;
+  }
+  .profile-empty{ text-align:center; padding:36px 12px; }
+  .profile-empty-h{ font-weight:800; font-size:1.05rem; }
+  .profile-empty p{ color:var(--ink-soft); font-size:.88rem; margin-top:8px; max-width:42ch; margin-left:auto; margin-right:auto; }
+  .profile-empty .btn-primary{ margin-top:18px; }
+  .profile-top3{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .profile-top3-row{ font-size:.86rem; color:var(--ink-soft); }
+  .profile-top3-row b{ color:var(--route); }
+  .profile-top3-meta{ color:var(--ink-faint); font-size:.78rem; margin-left:4px; }
+  .profile-del{ margin-top:18px; }
+  .profile-del.danger{ border-color:var(--danger); color:var(--danger); }
+</style>
+
+<div class="page">
+
+  <div class="nav">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="5" cy="24" r="3" fill="var(--route)"/>
+        <circle cx="16" cy="14" r="3" fill="var(--route)"/>
+        <circle cx="27" cy="6" r="3" fill="var(--amber)"/>
+        <path d="M7 22 C10 18, 12 17, 15 15.5 M18 12.5 C21 10, 23 9, 25 7.5" stroke="var(--route)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="brand-name">รุ่นทาง</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="profile-btn" id="nav-profile-btn" title="โปรไฟล์ของฉัน" aria-label="โปรไฟล์ของฉัน">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M5 19c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a class="nav-cta" href="#quiz">เริ่มทำเลย</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>สำหรับนักเรียน ม.5–ม.6</span>
+      <h1>
+        <span class="muted">ไม่ใช่แบบทดสอบบุคลิกภาพอีกแบบ</span>
+        คือเส้นทางที่<span class="pop">เชื่อมกับตลาดงานจริง</span> และเดินไปด้วยกันทุกวัน
+      </h1>
+      <p class="sub">"รุ่นทาง" ช่วยน้องรู้ว่าอะไรใช่กับตัวเองจริง ๆ พร้อม roadmap ที่อ้างอิงตลาดแรงงานไทย ไม่ใช่แค่ทายครั้งเดียวแล้วจบเหมือนแชทบอททั่วไป</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="cta-start">เริ่มหาทางของฉัน — คำถามปรับตามคำตอบ</button>
+        <span class="hero-hint">ประมาณ 5–7 นาที ขึ้นอยู่กับคำตอบของน้อง</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip"><div class="n fig-num">97%</div><div class="l">ของคนที่ลองแล้วบอกว่าจะแนะนำต่อ [USER, n=60]</div></div>
+        <div class="stat-chip"><div class="n fig-num">665,000+</div><div class="l">ม.5–ม.6 ทั่วประเทศที่กำลังตัดสินใจเรื่องเดียวกันในปีนี้ [ESTIMATE]</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="trail reveal" data-reveal>
+    <svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 0 V34" stroke="var(--line)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/></svg>
+    <span class="trail-tag">จุดสังเกต</span>
+  </div>
+
+  <section id="insight">
+    <div class="wrap">
+      <div class="section-head reveal" data-reveal>
+        <h2>ทำไมน้องหลายคนยังไม่มั่นใจในคำแนะนำที่มี</h2>
+        <p>ไม่ใช่เพราะไม่มีเครื่องมือ — แต่เพราะเครื่องมือที่มีอยู่ยังตอบไม่ตรงจุด</p>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card reveal" data-reveal><q>"ข้อมูลกว้าง ไม่ละเอียด… เหมารวมเกินไป"</q><div class="meta">เหตุผลอันดับต้น ๆ ที่บอกว่าเครื่องมือเดิมช่วยไม่ได้จริง</div></div>
+        <div class="quote-card reveal" data-reveal><q>"ไม่มั่นใจว่า AI จะเข้าใจสถานการณ์เราจริง"</q><div class="meta">อุปสรรคอันดับ 1 — มาก่อนความกังวลเรื่องความเป็นส่วนตัวด้วยซ้ำ</div></div>
+        <div class="quote-card reveal" data-reveal><q>"ลองถามแชทบอทแล้ว… แต่ยังไม่ตรงกับที่ต้องการ"</q><div class="meta">29% ของคนที่เคยใช้ AI ช่วยตัดสินใจอาชีพ พูดแบบนี้</div></div>
+      </div>
+      <p class="source-note reveal" data-reveal>จากแบบสำรวจนักเรียนระดับ ม.ปลาย–ปี 1 ทั่วประเทศ (n=60)</p>
+    </div>
+  </section>
+
+  <div class="trail reveal" data-reveal>
+    <svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 0 V34" stroke="var(--line)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/></svg>
+    <span class="trail-tag">ทางแยก</span>
+  </div>
+
+  <section id="diff">
+    <div class="wrap">
+      <div class="section-head reveal" data-reveal>
+        <h2>รุ่นทาง ต่างจากที่มีอยู่ตรงไหน</h2>
+      </div>
+      <div class="compare">
+        <div class="compare-row reveal" data-reveal>
+          <div class="who">แชทบอททั่วไป</div>
+          <div class="what">ตอบครั้งเดียวจบ ไม่มีข้อมูลตลาดไทย ไม่จำน้องได้ในครั้งถัดไป</div>
+        </div>
+        <div class="compare-row reveal" data-reveal>
+          <div class="who">แบบทดสอบบุคลิกภาพ</div>
+          <div class="what">ได้แค่ป้ายชื่อบุคลิกภาพเดียว ไม่มี roadmap ไม่บอกว่าต้องทำอะไรต่อ</div>
+        </div>
+        <div class="compare-row win reveal" data-reveal>
+          <div class="who">รุ่นทาง <span class="badge-win">roadmap 3 เส้นทาง ไม่ใช่ป้ายชื่อเดียว</span></div>
+          <div class="what">เชื่อมกับข้อมูลตลาดแรงงานไทยจริง แนะนำเส้นทางที่เป็นไปได้ 3 อันดับ พร้อมแผนที่ทักษะ 3 ระยะและก้าวแรกใน 30 วัน</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="belief">
+    <div class="wrap reveal" data-reveal>
+      <h2>"ไม่มีใครควรต้องเลือกอาชีพจากการเดา"</h2>
+      <div class="who">— หลักที่รุ่นทางยึดไว้เสมอ</div>
+    </div>
+  </section>
+
+  <div class="trail reveal" data-reveal>
+    <svg viewBox="0 0 14 34" aria-hidden="true"><path d="M7 0 V34" stroke="var(--line)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/></svg>
+    <span class="trail-tag">เริ่มเดินสำรวจ</span>
+  </div>
+
+  <section id="quiz" class="quiz-wrap">
+    <div class="wrap">
+      <div class="quiz-card">
+
+        <div id="quiz-intro" class="quiz-intro">
+          <h2>รู้จักตัวเองแบบเจาะลึก</h2>
+          <p>คำถามจะปรับไปตามคำตอบของน้องแบบ real-time — ถ้าน้องตอบว่าสนใจด้านไหนมาก ระบบจะเลือกถามคำถามที่เจาะลึกด้านนั้นต่อจากคลังคำถามที่เตรียมไว้ แทนที่จะถามตามลำดับตายตัว ครอบคลุมความสนใจ ทักษะ คุณค่าในการทำงาน และข้อจำกัดจริง — ตอบครบแล้วน้องจะเห็นกราฟความสนใจของตัวเองเป็นข้อ ๆ พร้อมอาชีพแนะนำ 3 อันดับที่กดอ่านรายละเอียดต่อได้ทีละอัน</p>
+          <div class="facts">
+            <div><b>~18–30</b>คำถาม (ปรับได้)</div>
+            <div><b>~5–7 นาที</b>ใช้เวลา</div>
+          </div>
+          <label class="intake-label" for="participant-name">ชื่อทีม/ชื่อผู้ทำแบบทดสอบ (ไม่บังคับ แต่ช่วยให้ครู/ผู้ดูแลระบบระบุผลของน้องได้)</label>
+          <input type="text" id="participant-name" class="save-input" placeholder="เช่น ทีม A / ชื่อเล่นของน้อง"/>
+          <p class="intake-note">ผลลัพธ์ของน้องจะถูกส่งเข้าระบบกลางให้ผู้ดูแล (ครู/เจ้าของโครงการ) ดูได้ทันทีที่ทำแบบทดสอบเสร็จ — ดูรายละเอียดที่ท้ายหน้าผลลัพธ์</p>
+          <button class="btn-primary" id="quiz-begin">เริ่มเลย</button>
+        </div>
+
+        <div id="quiz-body" style="display:none;">
+          <div class="progress-row" id="progress-row"></div>
+          <div class="stage-tag" id="q-stage"></div><br/>
+          <button class="btn-back" id="q-back">← ย้อนกลับ</button>
+          <div class="q-eyebrow" id="q-count"></div>
+          <div class="q-text" id="q-text"></div>
+          <div class="opt-list" id="opt-list"></div>
+        </div>
+
+        <div id="result-card" class="result-card">
+          <span class="result-eyebrow">เส้นทางของน้อง</span>
+          <h2 class="result-title">กราฟและคำแนะนำจากคำตอบวันนี้</h2>
+          <p class="result-hedge">จากคำตอบวันนี้เท่านั้น ไม่ใช่คำตอบสุดท้ายของชีวิต — ปรับได้เสมอเมื่อรู้จักตัวเองมากขึ้น</p>
+
+          <hr class="divider"/>
+          <div class="chart-h">โปรไฟล์ความสนใจของน้อง</div>
+          <div class="chart-sub">คะแนนเทียบกับจุดที่น้องได้สูงสุด (ไม่ใช่คะแนนเทียบคนอื่น)</div>
+          <div class="chart" id="r-chart"></div>
+
+          <hr class="divider"/>
+          <div class="insight-h">สิ่งที่สังเกตได้จากคำตอบของน้อง</div>
+          <ul class="insight-list" id="r-insights"></ul>
+
+          <hr class="divider"/>
+          <div class="career-h">เส้นทางที่น่าพิจารณา 3 อันดับ</div>
+          <div class="career-sub">แตะที่การ์ดเพื่อดูรายละเอียดแต่ละเส้นทาง — ทักษะที่ต้องใช้ เงินเดือน และก้าวแรก</div>
+          <div class="career-list" id="r-careers"></div>
+
+          <div class="result-actions">
+            <button class="btn-primary" type="button" id="r-save-open">บันทึกเป็นโปรไฟล์</button>
+            <button class="btn-secondary" type="button" id="r-restart">ลองอีกครั้ง</button>
+          </div>
+          <div class="save-row" id="save-row" style="display:none;">
+            <input type="text" id="save-name" class="save-input" placeholder="ตั้งชื่อโปรไฟล์ เช่น ลองครั้งที่ 1"/>
+            <div class="save-row-actions">
+              <button class="btn-secondary" type="button" id="save-confirm">บันทึก</button>
+              <button class="btn-back" type="button" id="save-cancel">ยกเลิก</button>
+            </div>
+            <p class="save-hint" id="save-hint"></p>
+          </div>
+          <div class="send-status pending" id="send-status"><span class="dot"></span><span id="send-status-text">กำลังส่งผลลัพธ์ไปยังระบบกลางสำหรับผู้ดูแล...</span></div>
+          <p class="pdpa">ต้นแบบนี้เป็น prototype เพื่อทดสอบแนวคิด — <b>ต่างจากเวอร์ชัน demo บน claude.ai ตรงที่เวอร์ชันนี้ส่งผลลัพธ์ของน้อง (คำตอบ คะแนนความสนใจ และอาชีพที่แนะนำ) ไปเก็บไว้ในสเปรดชีตกลางที่ผู้ดูแลระบบดูได้ทันทีที่ทำเสร็จ</b> ไม่ได้เก็บข้อมูลติดต่อส่วนตัวใด ๆ นอกจากชื่อที่น้องกรอกเอง (ถ้ากรอก) อาชีพแนะนำและข้อมูลตลาดเป็นตัวอย่างประกอบการสาธิต ยังไม่ผ่านการตรวจสอบละเอียดเทียบเท่าระบบจริง</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="end-tag">ปลายทางชั่วคราว</div>
+      <div class="belief-echo">เข้าใจ · ตามติด · ไปด้วยกัน</div>
+      <p class="disclaimer">นี่คือต้นแบบ (prototype) สำหรับทดสอบแนวคิดของโปรเจกต์ Career Navigator AI เท่านั้น — ชื่อแบรนด์ "รุ่นทาง" โทนสี และตัวคำถาม เป็นการออกแบบชั่วคราวเพื่อสาธิต ยังไม่ใช่แบรนด์ทางการ จำนวนคำถามใกล้เคียงเวอร์ชันจริง (Normal Mode 25 ข้อ) แต่ใช้กติกาการให้คะแนนแบบกฎเกณฑ์ตายตัว (rule-based) แทนระบบ AI 6-agent ที่ออกแบบไว้จริง ตัวอย่างเส้นทางอาชีพ นายจ้าง และบุคคลตัวอย่างในหน้านี้เป็นภาพประกอบทั่วไป ไม่ใช่ข้อมูลอ้างอิงเฉพาะบุคคลหรือบริษัทจริง เวอร์ชันนี้ (standalone, ไม่ใช่ artifact บน claude.ai) ส่งผลลัพธ์แต่ละคนไปเก็บในสเปรดชีตกลางที่ผู้ดูแลระบบตั้งค่าไว้เอง</p>
+    </div>
+  </footer>
+
+  <div id="mindmap-page" class="mindmap-page" aria-hidden="true">
+    <div class="mm-topbar">
+      <button type="button" class="mm-back" id="mm-back">← กลับไปหน้าอาชีพ</button>
+      <span class="mm-topbar-title">แผนที่ทักษะแบบเต็ม</span>
+    </div>
+    <div class="mm-body">
+      <div class="mm-hub">
+        <div class="eyebrow2">เส้นทางที่เลือกดู</div>
+        <h2 id="mm-title"></h2>
+        <div class="mm-hub-stats">
+          <div><b id="mm-salary"></b>เงินเดือนเริ่มต้น</div>
+          <div><b id="mm-demand"></b>ความต้องการตลาด</div>
+        </div>
+      </div>
+      <div class="mm-trunk"></div>
+      <div id="mm-branches"></div>
+    </div>
+  </div>
+
+  <div id="profile-page" class="mindmap-page" aria-hidden="true">
+    <div class="mm-topbar">
+      <button type="button" class="mm-back" id="profile-back">← กลับ</button>
+      <span class="mm-topbar-title">โปรไฟล์ของฉัน</span>
+    </div>
+    <div class="mm-body">
+      <p class="profile-page-note">โปรไฟล์ที่บันทึกไว้จะถูกจำในเบราว์เซอร์นี้เท่านั้น (เก็บแบบ local ในเครื่อง) — ไม่ได้ส่งขึ้นเซิร์ฟเวอร์หรือแชร์กับใคร และจะหายไปถ้าล้างข้อมูลเบราว์เซอร์</p>
+      <div class="career-list" id="profile-list-host"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if("IntersectionObserver" in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold:.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  document.getElementById("cta-start").addEventListener("click", function(){
+    document.getElementById("quiz").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  /* ==================================================================
+     QUIZ DATA
+     ================================================================== */
+  var TYPE_ORDER = ["R","I","A","S","E","C"];
+  var TYPE_LABEL = {
+    R:"ลงมือทำ / เทคนิค (Realistic)",
+    I:"วิเคราะห์ / ค้นคว้า (Investigative)",
+    A:"สร้างสรรค์ / ออกแบบ (Artistic)",
+    S:"ช่วยเหลือ / ดูแลคน (Social)",
+    E:"นำทีม / ธุรกิจ (Enterprising)",
+    C:"ระบบ / ระเบียบ (Conventional)"
+  };
+  function rankTypes(sc){
+    return TYPE_ORDER.slice().sort(function(a,b){ return sc[b]-sc[a]; });
+  }
+
+  var Q_SITUATION = { id:"situation", pool:"situation", stageLabel:"สถานการณ์เริ่มต้น", scored:false,
+    text:"ตอนนี้น้องอยู่ในสถานการณ์ไหน?",
+    opts:[
+      {t:"มีอาชีพในใจแล้ว แต่ยังไม่แน่ใจว่าใช่จริง", key:"a"},
+      {t:"สนใจหลายอย่าง เลือกไม่ถูก", key:"b"},
+      {t:"ยังไม่มีเลย ไม่รู้จะเริ่มจากตรงไหน", key:"c"}
+    ] };
+
+  /* --- Bucket B: broad scan, 3 questions per type. The engine only keeps deepening a
+     type while the student keeps answering strongly (score 2) — a medium/weak answer
+     moves straight to the next type. This is the "pick a different prepared question
+     instead of a fixed sequence" behaviour, applied at every type. --- */
+  function bq(id, type, text, s2, s1, s0){
+    return { id:id, pool:"broad", type:type, stageLabel:"ค้นหาความสนใจ",
+      text:text, opts:[ {t:s2, s:2}, {t:s1, s:1}, {t:s0, s:0} ] };
+  }
+  var POOL_B = {
+    R:[
+      bq("B-R1","R","เวลาว่าง น้องชอบสร้าง ซ่อม หรือประกอบอะไรด้วยมือไหม เช่น DIY หรือซ่อมอุปกรณ์?","ชอบมาก","พอได้","ไม่ชอบเลย"),
+      bq("B-R2","R","วิชาที่ต้องลงมือทำจริง เช่น Lab ทดลอง งานช่าง PE น้องชอบหรือเบื่อ?","ชอบมาก ได้ลองจริง","โอเค","เบื่อ อยากนั่งคิดมากกว่า"),
+      bq("B-R3","R","น้องสนใจงานที่ต้องเข้าไซต์ ทำงานกับเครื่องจักร หรืออยู่นอกออฟฟิศไหม?","โอเคเลย","ได้บางส่วน","ไม่ชอบ อยากอยู่ในออฟฟิศ")
+    ],
+    I:[
+      bq("B-I1","I","น้องชอบหาข้อมูล ดูสารคดี หรืออ่านเรื่องที่สนใจในเวลาว่างไหม?","ทำเป็นประจำ","บางครั้ง","แทบไม่ทำ"),
+      bq("B-I2","I","เวลาเจอปัญหา น้องอยากเข้าใจว่าทำไมมันเกิดขึ้น หรืออยากแก้ให้ผ่านไปเลย?","อยากเข้าใจก่อนเสมอ","แล้วแต่สถานการณ์","แก้ให้ผ่านไปก่อน"),
+      bq("B-I3","I","น้องชอบคำถามที่ไม่มีคำตอบชัดเจน เช่น ปรัชญา จิตวิทยา ทฤษฎีซับซ้อนไหม?","ชอบมาก","พอได้","อยากได้คำตอบที่ชัดเจน")
+    ],
+    A:[
+      bq("B-A1","A","น้องสร้างอะไรที่แสดงตัวตนหรือความคิดสร้างสรรค์บ้างไหม เช่น วาด เขียน ถ่ายรูป ทำเพลง?","ทำเป็นประจำ","บางครั้ง","แทบไม่ทำ"),
+      bq("B-A2","A","น้องสนใจงานที่ต้องออกแบบ แสดงออก หรือสร้างสิ่งใหม่ไหม?","ใช่มาก","บางส่วน","ไม่ค่อย"),
+      bq("B-A3","A","น้องรู้สึกอึดอัดกับงานที่ต้องทำตามขั้นตอนตายตัวโดยไม่มีพื้นที่ creative ไหม?","อึดอัดมาก","โอเคถ้ามีอิสระบ้าง","โอเค ชอบมีโครงสร้างชัดเจน")
+    ],
+    S:[
+      bq("B-S1","S","หลังอยู่กับคนเยอะ ๆ น้องรู้สึกมีพลังขึ้นหรือเหนื่อยมากขึ้น?","มีพลังขึ้นเสมอ","แล้วแต่คน","เหนื่อย อยากอยู่คนเดียวหลังจากนั้น"),
+      bq("B-S2","S","น้องชอบช่วยเหลือหรืออธิบายอะไรให้เพื่อนไหม?","ชอบมาก รู้สึกดีเมื่อช่วยได้","โอเค","ไม่ค่อย"),
+      bq("B-S3","S","เพื่อนมักมาหาน้องเมื่อมีปัญหาหรือต้องการคำแนะนำไหม?","บ่อยมาก","บางครั้ง","แทบไม่")
+    ],
+    E:[
+      bq("B-E1","E","น้องชอบนำกลุ่มหรือเป็นคนตัดสินใจในทีมไหม?","ชอบมาก มักเป็นคนริเริ่ม","พอได้ถ้าจำเป็น","ไม่ชอบ อยากตามคนอื่น"),
+      bq("B-E2","E","น้องสนใจเรื่องธุรกิจ การเงิน หรือการทำให้อะไรบางอย่างเติบโตไหม?","สนใจมาก","บางส่วน","ไม่ค่อย"),
+      bq("B-E3","E","น้องโน้มน้าวหรือขายไอเดียให้คนอื่นเชื่อได้บ่อยไหม?","ได้บ่อย คนมักเห็นด้วย","ได้บางครั้ง","ไม่ถนัดเรื่องนี้")
+    ],
+    C:[
+      bq("B-C1","C","น้องชอบงานที่มีขั้นตอนชัดเจน ทำแล้วเห็นผลชัดเจนไหม?","ชอบมาก","โอเค","ชอบงานที่ยืดหยุ่นกว่า"),
+      bq("B-C2","C","น้องเป็นคนชอบจัดระเบียบ ทำ to-do list วางแผนล่วงหน้าไหม?","ทำเป็นประจำ","บางครั้ง","แทบไม่ทำ"),
+      bq("B-C3","C","น้องทำงานที่ต้องละเอียด ตรวจสอบตัวเลขหรือข้อมูลซ้ำ ๆ ได้สบายใจไหม?","โอเคมาก","ได้พอสมควร","เบื่อง่าย อยากทำอะไรที่ creative กว่า")
+    ]
+  };
+
+  /* --- Bucket C: deep dive, only on the emerging top 2 types. If the leading type's
+     first deep answer comes back weak, the engine swaps to the runner-up's question
+     instead of continuing down a type that just lost signal. --- */
+  function dq(id, type, text, s2, s1, s0){
+    return { id:id, pool:"deep", type:type, stageLabel:"เจาะลึกความสนใจ",
+      text:text, opts:[ {t:s2, s:2}, {t:s1, s:1}, {t:s0, s:0} ] };
+  }
+  var DEEP_BANK = {
+    R:[ dq("D-R1","R","น้องสนใจงานสายวิศวกรรม ยานยนต์ไฟฟ้า การผลิต หรืองานช่างเฉพาะทางไหม?","ใช่ สนใจมาก","บางสาย","ไม่สนใจ"),
+        dq("D-R2","R","ถ้าต้องเรียนสายเทคนิคหรือสายช่างก่อนเข้ามหาวิทยาลัย น้องโอเคไหม?","โอเค","ได้ถ้าหลักสูตรดี","ไม่โอเค อยากเรียนมหาวิทยาลัยตรง ๆ") ],
+    I:[ dq("D-I1","I","น้องอยากเข้าใจว่าทำไมสิ่งต่าง ๆ เป็นแบบนั้น มากกว่าจะแก้ปัญหาให้ผ่านไปเร็ว ๆ ไหม?","ใช่ ชอบเข้าใจก่อนลงมือ","แล้วแต่สถานการณ์","อยากลงมือทำเลยมากกว่า"),
+        dq("D-I2","I","น้องชอบคำถามที่ไม่มีคำตอบตายตัว เช่น งานวิจัยหรือการวิเคราะห์ที่ซับซ้อนไหม?","ชอบมาก","พอได้","อยากได้คำตอบชัดเจนมากกว่า") ],
+    A:[ dq("D-A1","A","น้องสร้างงานเพื่อแสดงตัวตน/ความคิดสร้างสรรค์ หรือเพื่อแก้ปัญหาให้คนอื่นมากกว่ากัน?","แสดงตัวตน/ความคิดสร้างสรรค์","ทั้งสองพอ ๆ กัน","แก้ปัญหาให้คนอื่นมากกว่า"),
+        dq("D-A2","A","น้องโอเคกับอาชีพที่รายได้ไม่แน่นอนช่วงแรก แต่ได้ทำสิ่งที่ชอบไหม?","โอเค ยอมรับความเสี่ยงได้","ต้องมีความมั่นคงขั้นต่ำก่อน","ไม่โอเค ต้องการความมั่นคง") ],
+    S:[ dq("D-S1","S","น้องอยากช่วยคนแบบตัวต่อตัวที่เห็นผลชัดเจน หรือแบบที่ช่วยคนได้จำนวนมากกว่ากัน?","ตัวต่อตัว เห็นผลชัดเจน","ทั้งสองแบบ","ระดับที่ช่วยคนได้เยอะกว่าแม้ไม่เห็นหน้า"),
+        dq("D-S2","S","น้องโอเคกับเงินเดือนที่อาจต่ำกว่าสายธุรกิจ ถ้าได้ทำงานที่มีความหมายไหม?","โอเค","โอเคถ้าไม่ต่ำเกินไป","ไม่โอเค ต้องการรายได้ที่แข่งขันได้") ],
+    E:[ { id:"D-E1", pool:"deep", type:"E", stageLabel:"เจาะลึกความสนใจ",
+          text:"น้องอยากสร้างธุรกิจของตัวเอง หรืออยากเป็นผู้นำในองค์กรใหญ่มากกว่ากัน?",
+          opts:[ {t:"ธุรกิจของตัวเอง", s:2}, {t:"ยังไม่แน่ใจ", s:1}, {t:"ผู้นำในองค์กรใหญ่", s:2} ] },
+        dq("D-E2","E","น้องโอเคกับการโน้มน้าวคนที่ยังไม่เชื่อหรือต่อต้านในตอนแรกไหม?","โอเค เป็นเรื่องท้าทายที่สนุก","ได้ถ้าจำเป็น","ไม่ถนัด ไม่ชอบ") ],
+    C:[ dq("D-C1","C","น้องสนใจสายบัญชี การเงิน หรือ data management ไหม?","สนใจมาก","พอได้","ไม่สนใจเลย"),
+        dq("D-C2","C","น้องชอบปรับปรุงระบบที่มีอยู่ให้แม่นยำขึ้น หรืออยากสร้างระบบใหม่ทั้งหมดมากกว่ากัน?","ปรับปรุงระบบเดิม","แล้วแต่งาน","อยากสร้างใหม่ทั้งหมด") ]
+  };
+
+  /* --- Bucket D: skills. The quant question is a universal baseline; the next two are
+     picked from the pool by matching each candidate's boost-types against the student's
+     current top interests — a different pair of questions per student. --- */
+  function skq(id, text, aTxt, aBoost, bTxt, cTxt){
+    return { id:id, pool:"skill", stageLabel:"ทักษะที่ถนัด", text:text, boostTypes:aBoost,
+      opts:[ {t:aTxt, boost:aBoost}, {t:bTxt, boost:[]}, {t:cTxt, boost:[]} ] };
+  }
+  var SKILL_POOL = [
+    skq("SK-quant","คณิตศาสตร์หรือฟิสิกส์ — น้องทำได้ดีจริงหรือแค่พอผ่าน?","ดีมาก เป็นวิชาเด่น",["I","C"],"ปานกลาง","อ่อน ไม่ชอบเลย"),
+    skq("SK-code","เคยเขียนโค้ด ทำเว็บ หรือ automate อะไรบ้างไหม?","ใช่ ทำได้พอสมควร",["I","R"],"เคยลองแต่ยังไม่ถนัด","ไม่เคยเลย"),
+    skq("SK-present","น้องนำเสนองานต่อหน้าคนได้สบายหรือเครียดมาก?","สบายมาก มั่นใจ",["E","S"],"ได้แต่ตื่นเต้น","เครียดมาก พยายามหลีกเลี่ยง"),
+    skq("SK-write","การเขียนรายงาน essay หรืองานภาษา น้องทำได้ดีกว่าเพื่อนไหม?","ดีกว่าค่อนข้างชัด",["A","I"],"พอ ๆ กัน","อ่อนกว่า"),
+    skq("SK-lead","เคยเป็นหัวหน้าโปรเจกต์ ประธาน หรือนำกิจกรรมโรงเรียนบ้างไหม?","บ่อย มักได้เป็น",["E"],"บางครั้ง","แทบไม่เคย"),
+    skq("SK-org","เวลาทำงานกลุ่ม น้องมักเป็นคนจัดระบบ แบ่งงาน หรือทำ timeline ให้ทีมไหม?","ทำเป็นประจำ",["C","E"],"บางครั้ง","ปล่อยให้คนอื่นทำ")
+  ];
+
+  /* --- Bucket E: values. E1 is always asked; the follow-up question is chosen based on
+     which value the student picked, so two students never see the same follow-up. --- */
+  var Q_VALUE_MAIN = { id:"value-main", pool:"value", part:"main", stageLabel:"คุณค่าในการทำงาน", scored:false,
+    text:"อะไรสำคัญที่สุดในงานในฝันของน้อง?",
+    opts:[
+      {t:"เงินดี มั่นคงทางการเงิน", key:"a"},
+      {t:"งานมีความหมาย ช่วยสังคมได้", key:"b"},
+      {t:"อิสระ ทำในแบบของตัวเอง", key:"c"},
+      {t:"Work-life balance", key:"d"}
+    ] };
+  var Q_VALUE_FOLLOW = {
+    a:{ id:"value-follow-a", pool:"value", part:"follow", stageLabel:"คุณค่าในการทำงาน", scored:false,
+      text:"น้องโอเคกับงานที่จำเจแต่เงินดีและมั่นคงไหม?",
+      opts:[ {t:"โอเค", key:"stable"}, {t:"ได้ แต่ต้องมีอะไรน่าสนใจบ้าง", key:"mixed"}, {t:"ไม่โอเค อยากงานที่เปลี่ยนตลอด", key:"varied"} ] },
+    b:{ id:"value-follow-b", pool:"value", part:"follow", stageLabel:"คุณค่าในการทำงาน", scored:false,
+      text:"น้องอยากงานที่เห็น impact ชัดเจนกับคนที่ช่วย หรืองาน behind-the-scenes ที่ผลกระทบกว้างกว่าก็โอเค?",
+      opts:[ {t:"เห็น impact ชัดเจนสำคัญมาก", key:"direct"}, {t:"Behind-the-scenes ก็โอเค", key:"broad"}, {t:"ไม่ได้สนใจตรงนี้มาก", key:"either"} ] },
+    cd:{ id:"value-follow-cd", pool:"value", part:"follow", stageLabel:"คุณค่าในการทำงาน", scored:false,
+      text:"Work-life balance สำคัญแค่ไหนสำหรับน้อง?",
+      opts:[ {t:"สำคัญมาก ไม่ยอมทำงานหนักเกินไป", key:"strict"}, {t:"สำคัญ แต่ยอมเสียบ้างช่วงสร้างตัว", key:"flex"}, {t:"ยอมทุ่มเต็มที่ถ้าได้ทำสิ่งที่ชอบ", key:"full"} ] }
+  };
+
+  /* --- Bucket F: constraints. Income + support years are always asked; the 3rd question
+     is picked from the situation answer and the emerging top type. --- */
+  var Q_CONSTRAINT_INCOME = { id:"income", pool:"constraint", part:"income", stageLabel:"ข้อจำกัดในชีวิตจริง", scored:false,
+    text:"น้องอยากได้เงินเดือนเริ่มต้นขั้นต่ำเท่าไหร่?",
+    opts:[ {t:"15,000–20,000 บาท", key:"a"}, {t:"20,000–30,000 บาท", key:"b"}, {t:"30,000 บาทขึ้นไป", key:"c"} ] };
+  var Q_CONSTRAINT_SUPPORT = { id:"support", pool:"constraint", part:"support", stageLabel:"ข้อจำกัดในชีวิตจริง", scored:false,
+    text:"ครอบครัวสนับสนุนการเรียนของน้องได้กี่ปี?",
+    opts:[ {t:"4–6 ปีได้สบาย", key:"a"}, {t:"ได้ แต่ต้องมีทุนหรือทำงาน part-time ด้วย", key:"b"}, {t:"ต้องหาเงินเองบางส่วน", key:"c"} ] };
+  var Q_CONSTRAINT_FOLLOW = {
+    vocational:{ id:"constraint-follow-voc", pool:"constraint", part:"follow", stageLabel:"ข้อจำกัดในชีวิตจริง", scored:false,
+      text:"น้องอยากเรียนต่อมหาวิทยาลัยอย่างเดียว หรือพิจารณาสายอาชีวะด้วย?",
+      opts:[ {t:"มหาวิทยาลัยเท่านั้น", key:"uni"}, {t:"เปิดทุกทาง", key:"open"}, {t:"สนใจสายอาชีวะหรือ vocational", key:"voc"} ] },
+    autonomy:{ id:"constraint-follow-auto", pool:"constraint", part:"follow", stageLabel:"ข้อจำกัดในชีวิตจริง", scored:false,
+      text:"ถ้าต้องเรียนสายที่พ่อแม่ไม่เห็นด้วย น้องจัดการได้ไหม?",
+      opts:[ {t:"ได้ สามารถโน้มน้าวหรือตัดสินใจเองได้", key:"yes"}, {t:"ยาก ต้องได้รับความเห็นชอบก่อน", key:"needsapproval"}, {t:"ไม่ได้ ต้องตามที่ครอบครัวต้องการ", key:"no"} ] },
+    geo:{ id:"constraint-follow-geo", pool:"constraint", part:"follow", stageLabel:"ข้อจำกัดในชีวิตจริง", scored:false,
+      text:"น้องย้ายจังหวัดหรือไปต่างประเทศเพื่อเรียน/ทำงานได้ไหม?",
+      opts:[ {t:"ได้ทุกที่", key:"anywhere"}, {t:"ได้ แต่อยากอยู่ใกล้บ้าน", key:"nearby"}, {t:"ต้องอยู่ในพื้นที่ปัจจุบัน", key:"fixed"} ] }
+  };
+
+  var STAGE_LIST = [
+    {key:"situation", label:"สถานการณ์"}, {key:"broad", label:"ความสนใจ"}, {key:"deep", label:"เจาะลึก"},
+    {key:"skills", label:"ทักษะ"}, {key:"values", label:"คุณค่า"}, {key:"constraints", label:"ข้อจำกัด"}
+  ];
+  var POOL_TO_STAGE = { situation:"situation", broad:"broad", deep:"deep", skill:"skills", value:"values", constraint:"constraints" };
+
+  /* ==================================================================
+     CAREER DATABASE — 18 careers, 3 per RIASEC type
+     ================================================================== */
+  var CAREERS = [
+    { title:"วิศวกรระบบแบตเตอรี่ / ยานยนต์ไฟฟ้า (EV Systems Engineer)", riasec:{R:.7,I:.3},
+      demand:"สูงมาก (นโยบาย EEC ผลักดัน EV)", airisk:"ต่ำ", salaryMin:20000, salaryLabel:"฿20,000–40,000",
+      hard:["พื้นฐานไฟฟ้า/กลศาสตร์","ระบบแบตเตอรี่และมอเตอร์ไฟฟ้า","การอ่านแบบวิศวกรรม","Excel/CAD เบื้องต้น"],
+      soft:["ละเอียดรอบคอบ","แก้ปัญหาเฉพาะหน้า","ทำงานเป็นทีมในสายการผลิต"],
+      path:"จบวิศวกรรมไฟฟ้า/เครื่องกล → ฝึกงานในโรงงานผลิตชิ้นส่วนหรือประกอบรถ EV → เริ่มเป็นวิศวกรฝึกหัด แล้วขยับสู่วิศวกรระบบแบตเตอรี่ภายใน 3–4 ปี",
+      employers:"กลุ่มค่ายรถที่ลงทุน EV ในไทยและซัพพลายเออร์ชิ้นส่วนยานยนต์",
+      skills:[["T+1 ปี","พื้นฐานฟิสิกส์ไฟฟ้า/กลศาสตร์ + ทักษะช่างเบื้องต้น"],["T+3 ปี","ฝึกงานในสายการผลิตหรือ R&D ยานยนต์ไฟฟ้า"],["T+5 ปี","ใบรับรองเฉพาะทางด้านระบบ EV"]],
+      firststep:"ลองหาคลิปสอนพื้นฐานมอเตอร์ไฟฟ้าหรือแบตเตอรี่ EV 1 คลิป แล้วจดคำศัพท์ที่ยังไม่เข้าใจ 3 คำ" },
+    { title:"ช่างเทคนิคอากาศยาน (Aviation Maintenance Technician)", riasec:{R:.8,C:.2},
+      demand:"สูงมาก (ขาดแคลนกว่า 4 แสนตำแหน่งทั้งกลุ่มการบิน-โลจิสติกส์)", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–45,000 [ESTIMATE]",
+      hard:["ระบบเครื่องยนต์และไฮดรอลิก","การอ่านคู่มือทางเทคนิคภาษาอังกฤษ","มาตรฐานความปลอดภัยการบิน","การใช้เครื่องมือช่างเฉพาะทาง"],
+      soft:["วินัยสูง ทำตามขั้นตอนเคร่งครัด","สมาธิกับงานละเอียด","สื่อสารในทีมซ่อมบำรุงได้ชัดเจน"],
+      path:"จบสายอาชีวะหรือวิศวกรรมการบิน → ฝึกงานกับศูนย์ซ่อมบำรุงอากาศยาน → สอบใบอนุญาตช่างซ่อมบำรุงตามมาตรฐานสากล",
+      employers:"กลุ่มสายการบินและศูนย์ซ่อมบำรุงอากาศยานในไทย",
+      skills:[["T+1 ปี","พื้นฐานกลศาสตร์ + ภาษาอังกฤษเชิงเทคนิค"],["T+3 ปี","ฝึกงานกับศูนย์ซ่อมบำรุงจริง"],["T+5 ปี","ใบอนุญาตช่างซ่อมบำรุงอากาศยาน"]],
+      firststep:"ลองอ่านบทความหรือคลิปแนะนำอาชีพช่างซ่อมบำรุงอากาศยาน 1 เรื่อง แล้วเขียนสรุป 3 บรรทัด" },
+    { title:"วิศวกรหุ่นยนต์อุตสาหกรรม (Industrial Robotics Engineer)", riasec:{R:.6,I:.4},
+      demand:"สูง (อุตสาหกรรมอิเล็กทรอนิกส์/หุ่นยนต์)", airisk:"ต่ำ", salaryMin:22000, salaryLabel:"฿22,000–45,000 [ESTIMATE]",
+      hard:["การเขียนโปรแกรมควบคุมหุ่นยนต์","ระบบอัตโนมัติในโรงงาน","พื้นฐานไฟฟ้า/อิเล็กทรอนิกส์","การแก้ปัญหาเชิงระบบ"],
+      soft:["คิดเชิงระบบ","อดทนกับการทดลองซ้ำ ๆ","ทำงานร่วมกับทีมข้ามสายงาน"],
+      path:"จบวิศวกรรมเมคคาทรอนิกส์หรือไฟฟ้า → เข้าโครงการฝึกงานด้านระบบอัตโนมัติ → เป็นวิศวกรหุ่นยนต์ในสายการผลิตอิเล็กทรอนิกส์",
+      employers:"กลุ่มโรงงานอิเล็กทรอนิกส์และผู้ผลิตที่ใช้ระบบอัตโนมัติในไทย",
+      skills:[["T+1 ปี","พื้นฐานการเขียนโปรแกรมและวงจรไฟฟ้า"],["T+3 ปี","โปรเจกต์หุ่นยนต์หรือระบบอัตโนมัติจริง"],["T+5 ปี","ความเชี่ยวชาญเฉพาะแขนกล/ระบบควบคุม"]],
+      firststep:"ลองเล่นชุดคิทหุ่นยนต์เบื้องต้นหรือคอร์สออนไลน์ฟรีเรื่อง automation 1 บทเรียน" },
+    { title:"ช่างเทคนิคระบบไฟฟ้ากำลัง/พลังงานทดแทน (Power Systems / Renewable Energy Technician)", riasec:{R:.7,C:.3},
+      demand:"สูง (ไทยเร่งขยายพลังงานแสงอาทิตย์และพลังงานสะอาด)", airisk:"ต่ำ", salaryMin:20000, salaryLabel:"฿20,000–38,000 [ESTIMATE]",
+      hard:["ระบบไฟฟ้ากำลังและการเดินสายไฟ","พื้นฐานโซลาร์เซลล์/พลังงานทดแทน","การอ่านแบบวงจรไฟฟ้า","มาตรฐานความปลอดภัยทางไฟฟ้า"],
+      soft:["ระมัดระวังสูง ทำงานกับไฟฟ้าอย่างปลอดภัย","แก้ปัญหาเฉพาะหน้าในสถานที่จริง","ทำงานกลางแจ้งได้"],
+      path:"จบสายไฟฟ้ากำลังหรืออาชีวะไฟฟ้า → ฝึกงานกับผู้รับเหมาติดตั้งระบบไฟฟ้าหรือโซลาร์ → เป็นช่างเทคนิคที่ดูแลระบบพลังงานจริง",
+      employers:"บริษัทติดตั้งระบบโซลาร์ ผู้รับเหมาไฟฟ้า หรือการไฟฟ้า",
+      skills:[["T+1 ปี","พื้นฐานไฟฟ้ากำลังและความปลอดภัย"],["T+3 ปี","ฝึกงานติดตั้ง/ซ่อมบำรุงระบบไฟฟ้าจริง"],["T+5 ปี","ใบรับรองช่างไฟฟ้าหรือผู้ควบคุมงานระบบพลังงาน"]],
+      firststep:"ลองดูคลิปอธิบายการทำงานของแผงโซลาร์เซลล์ 1 เรื่อง แล้วจดว่ายังไม่เข้าใจตรงไหน" },
+    { title:"เชฟ/ผู้ประกอบอาหารมืออาชีพ (Professional Chef)", riasec:{R:.7,A:.3},
+      demand:"ปานกลาง-สูง (ท่องเที่ยวและร้านอาหารเติบโต)", airisk:"ต่ำ", salaryMin:15000, salaryLabel:"฿15,000–30,000 (สูงกว่านี้เมื่อมีประสบการณ์) [ESTIMATE]",
+      hard:["เทคนิคการทำอาหารและการควบคุมคุณภาพ","สุขอนามัยและความปลอดภัยด้านอาหาร","การบริหารต้นทุนวัตถุดิบ","การจัดการครัวภายใต้เวลากดดัน"],
+      soft:["ทนต่อความกดดันและเวลาเร่งด่วน","ใส่ใจรายละเอียดเรื่องรสชาติ","ทำงานเป็นทีมในครัว"],
+      path:"เรียนสายอาหารหรือฝึกงานในครัวจริง → เริ่มจากผู้ช่วยเชฟ → สะสมประสบการณ์จนเป็นเชฟที่ดูแลเมนูเอง",
+      employers:"ร้านอาหาร โรงแรม หรือธุรกิจอาหารของตัวเอง",
+      skills:[["T+1 ปี","ฝึกทักษะครัวพื้นฐานและสุขอนามัยอาหาร"],["T+3 ปี","ฝึกงานในครัวจริงอย่างน้อย 1 แห่ง"],["T+5 ปี","ควบคุมเมนูหรือครัวได้ด้วยตัวเอง"]],
+      firststep:"ลองทำเมนูที่ไม่เคยทำ 1 จานให้ครอบครัวชิม แล้วขอ feedback ตรง ๆ" },
+
+    { title:"นักวิเคราะห์ข้อมูล (Data Analyst)", riasec:{I:.6,C:.4},
+      demand:"สูง", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–45,000",
+      hard:["Excel/SQL ขั้นสูง","การทำ dashboard และ visualization","สถิติพื้นฐาน","Python เบื้องต้น (ทางเลือก)"],
+      soft:["ช่างสังเกต ตั้งคำถามกับตัวเลข","สื่อสารข้อมูลให้คนไม่ถนัดตัวเลขเข้าใจได้","ละเอียดรอบคอบ"],
+      path:"จบสายวิทยาศาสตร์/สถิติ/บริหารธุรกิจ → ฝึกงานวิเคราะห์ข้อมูลในบริษัท → เป็น Data Analyst ที่ดูแลรายงานและ dashboard จริง",
+      employers:"ทีมข้อมูล/analytics ในธุรกิจอีคอมเมิร์ซ ธนาคาร หรือบริษัทเทคโนโลยี",
+      skills:[["T+1 ปี","Excel/สถิติพื้นฐาน + ภาษาอังกฤษ"],["T+3 ปี","SQL/Python + โปรเจกต์วิเคราะห์ข้อมูลจริง"],["T+5 ปี","Portfolio วิเคราะห์ข้อมูลที่ใช้ตัดสินใจธุรกิจได้จริง"]],
+      firststep:"โหลดชุดข้อมูลเปิดจากภาครัฐ 1 ชุด แล้วลองทำกราฟง่าย ๆ ใน Excel" },
+    { title:"นักวิทยาศาสตร์ข้อมูล/AI (Data Scientist / ML)", riasec:{I:.7,R:.3},
+      demand:"สูงมาก (ขาดแคลนบุคลากรดิจิทัลปีละ ~70,000 คน)", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–50,000",
+      hard:["Python สำหรับข้อมูล","สถิติและ Machine Learning เบื้องต้น","SQL","ตรรกะการแก้โจทย์เชิงคำนวณ"],
+      soft:["อยากรู้อยากเห็นเชิงลึก","อดทนกับการลองผิดลองถูก","อธิบายโมเดลให้คนอื่นเข้าใจได้"],
+      path:"จบวิทยาการคอมพิวเตอร์/สถิติ/วิศวกรรม → ทำโปรเจกต์ ML ส่วนตัวหรือแข่งขัน → ฝึกงานสาย data/AI → เป็น Data Scientist",
+      employers:"ทีมข้อมูล/AI ในบริษัทเทคโนโลยี ธนาคาร หรือสตาร์ทอัพ",
+      skills:[["T+1 ปี","Python พื้นฐาน + คณิตศาสตร์/สถิติ"],["T+3 ปี","โปรเจกต์ ML จริงหรือการแข่งขันข้อมูล"],["T+5 ปี","Portfolio โมเดลที่แก้ปัญหาธุรกิจได้จริง"]],
+      firststep:"ลองเรียนบทเรียนฟรีออนไลน์เรื่อง Python พื้นฐาน 1 บทเรียนภายในสัปดาห์นี้" },
+    { title:"นักวิจัยเทคโนโลยีชีวภาพ (Biotech Researcher)", riasec:{I:.8,A:.2},
+      demand:"ปานกลาง กำลังเติบโต", airisk:"ต่ำ", salaryMin:18000, salaryLabel:"฿18,000–35,000 [ESTIMATE]",
+      hard:["ชีววิทยา/เคมีขั้นสูง","การทดลองในห้องปฏิบัติการ","การอ่านงานวิจัยภาษาอังกฤษ","สถิติสำหรับงานวิจัย"],
+      soft:["ละเอียด อดทนกับกระบวนการที่ใช้เวลานาน","คิดเชิงตั้งสมมติฐานและทดสอบ","ทำงานร่วมในทีมวิจัย"],
+      path:"จบวิทยาศาสตร์ชีวภาพ/เทคโนโลยีชีวภาพ → เป็นผู้ช่วยวิจัยในห้องแล็บ → ศึกษาต่อหรือทำงานในทีม R&D ด้านชีวภาพ/อาหาร",
+      employers:"หน่วยงานวิจัย มหาวิทยาลัย หรือบริษัทอาหาร/เกษตรที่มีทีม R&D",
+      skills:[["T+1 ปี","ชีววิทยา/เคมีพื้นฐานให้แน่น"],["T+3 ปี","ฝึกงานหรือเป็นผู้ช่วยวิจัยในแล็บจริง"],["T+5 ปี","งานวิจัยหรือโครงการที่นำไปใช้ได้จริง"]],
+      firststep:"ลองอ่านบทความวิจัยหรือข่าววิทยาศาสตร์ที่สนใจ 1 เรื่อง แล้วสรุปเป็นภาษาของตัวเอง" },
+    { title:"นักวิทยาศาสตร์สิ่งแวดล้อม/ความยั่งยืน (Environmental / Sustainability Scientist)", riasec:{I:.7,S:.3},
+      demand:"ปานกลาง กำลังเติบโต (มาตรการ ESG และ climate policy)", airisk:"ต่ำ", salaryMin:20000, salaryLabel:"฿20,000–38,000 [ESTIMATE]",
+      hard:["พื้นฐานวิทยาศาสตร์สิ่งแวดล้อม","การเก็บและวิเคราะห์ข้อมูลภาคสนาม","ความเข้าใจกรอบ ESG/ความยั่งยืน","การเขียนรายงานเชิงเทคนิค"],
+      soft:["ใส่ใจรายละเอียดเชิงข้อมูล","สื่อสารประเด็นซับซ้อนให้เข้าใจง่าย","ทำงานทั้งภาคสนามและในออฟฟิศได้"],
+      path:"จบวิทยาศาสตร์สิ่งแวดล้อมหรือสาขาที่เกี่ยวข้อง → ฝึกงานกับหน่วยงานด้านสิ่งแวดล้อมหรือทีม ESG ขององค์กร → เป็นนักวิเคราะห์ด้านความยั่งยืน",
+      employers:"หน่วยงานราชการด้านสิ่งแวดล้อม องค์กรพัฒนาเอกชน หรือทีม ESG ในบริษัทใหญ่",
+      skills:[["T+1 ปี","วิชาแกนวิทยาศาสตร์และสถิติพื้นฐาน"],["T+3 ปี","ฝึกงานหรือโครงการภาคสนามด้านสิ่งแวดล้อมจริง"],["T+5 ปี","รายงานหรือโครงการ ESG ที่ใช้ตัดสินใจได้จริง"]],
+      firststep:"ลองอ่านรายงานความยั่งยืน (sustainability report) ของบริษัทที่สนใจ 1 ฉบับ" },
+    { title:"เภสัชกร (Pharmacist)", riasec:{I:.6,S:.4},
+      demand:"คงที่ มั่นคง", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–40,000 [ESTIMATE]",
+      hard:["เภสัชวิทยาและความรู้ด้านยา","การให้คำปรึกษาด้านการใช้ยา","กฎหมายและจริยธรรมวิชาชีพเภสัชกรรม","การจัดการร้านยาหรือคลังยา"],
+      soft:["ละเอียดรอบคอบสูง (เกี่ยวกับความปลอดภัยของคนไข้)","สื่อสารให้คนไข้เข้าใจวิธีใช้ยา","รับผิดชอบสูง"],
+      path:"เรียนเภสัชศาสตร์ 6 ปี → ฝึกปฏิบัติในร้านยาหรือโรงพยาบาล → สอบใบประกอบวิชาชีพเภสัชกรรม",
+      employers:"โรงพยาบาล ร้านขายยา หรือบริษัทยา",
+      skills:[["T+1 ปี","วิชาเคมี/ชีววิทยาให้แน่นมาก"],["T+3 ปี","ฝึกปฏิบัติในร้านยาหรือโรงพยาบาลจริง"],["T+5 ปี","ใบประกอบวิชาชีพเภสัชกรรม"]],
+      firststep:"ลองคุยกับเภสัชกรที่ร้านยาใกล้บ้าน 1 คน ถามว่าการทำงานจริงเป็นอย่างไร" },
+
+    { title:"นักออกแบบ UX/UI (Product/UX Designer)", riasec:{A:.6,I:.4},
+      demand:"สูง", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–45,000",
+      hard:["เครื่องมือออกแบบ เช่น Figma","หลักการ user research เบื้องต้น","การทำ wireframe/prototype","พื้นฐานจิตวิทยาผู้ใช้งาน"],
+      soft:["เอาใจเขามาใส่ใจเรา (empathy)","รับ feedback แล้วปรับงานได้","สื่อสารไอเดียด้วยภาพ"],
+      path:"ฝึกทำ portfolio ออกแบบด้วยตัวเอง → ฝึกงานเป็นนักออกแบบในทีมผลิตภัณฑ์ → เป็น UX/Product Designer",
+      employers:"ทีมออกแบบผลิตภัณฑ์ในบริษัทเทคโนโลยี อีคอมเมิร์ซ หรือสตูดิโอออกแบบ",
+      skills:[["T+1 ปี","ฝึกเครื่องมือออกแบบพื้นฐาน เช่น Figma/Canva"],["T+3 ปี","สร้าง portfolio ที่คนอื่นชมได้จริง"],["T+5 ปี","งานที่มีคนใช้จริงหรือ freelance ต่อเนื่อง"]],
+      firststep:"ลองออกแบบหน้าจอแอปสมมติ 1 หน้าด้วยเครื่องมือฟรี แล้วขอ feedback จากเพื่อน" },
+    { title:"ครีเอเตอร์คอนเทนต์ / นักเล่าเรื่องดิจิทัล (Content Creator)", riasec:{A:.7,E:.3},
+      demand:"ปานกลาง กำลังเติบโต", airisk:"ปานกลาง", salaryMin:15000, salaryLabel:"฿15,000–30,000+ (แปรผันตามผลงาน) [ESTIMATE]",
+      hard:["การเขียนบทและเล่าเรื่อง","ตัดต่อวิดีโอ/ภาพเบื้องต้น","เข้าใจแพลตฟอร์มและอัลกอริทึม","การวางแผนคอนเทนต์อย่างสม่ำเสมอ"],
+      soft:["สร้างสรรค์ต่อเนื่อง ไม่หมดไอเดียง่าย","รับมือกับ feedback สาธารณะได้","มีวินัยในการผลิตงานสม่ำเสมอ"],
+      path:"เริ่มทำคอนเทนต์เล็ก ๆ ในสิ่งที่ถนัด → สะสมผลงานและผู้ติดตามอย่างสม่ำเสมอ → ต่อยอดเป็นครีเอเตอร์เต็มตัวหรือทีมคอนเทนต์ขององค์กร",
+      employers:"ทีมคอนเทนต์/การตลาดขององค์กร หรือทำงานอิสระ",
+      skills:[["T+1 ปี","ฝึกเขียนบทและตัดต่อพื้นฐาน"],["T+3 ปี","ทำคอนเทนต์สม่ำเสมอจนมี portfolio หรือผู้ติดตามจริง"],["T+5 ปี","รายได้หรืองานที่ต่อเนื่องจากคอนเทนต์"]],
+      firststep:"ลองทำคอนเทนต์สั้น 1 ชิ้นในเรื่องที่ถนัดที่สุด แล้วโพสต์เพื่อดู feedback จริง" },
+    { title:"นักออกแบบผลิตภัณฑ์ (Product/Industrial Designer)", riasec:{A:.6,R:.4},
+      demand:"ปานกลาง", airisk:"ต่ำ-ปานกลาง", salaryMin:20000, salaryLabel:"฿20,000–35,000 [ESTIMATE]",
+      hard:["การร่างแบบและ 3D modeling เบื้องต้น","ความเข้าใจวัสดุและกระบวนการผลิต","การทำต้นแบบ (prototype)","สุนทรียศาสตร์การออกแบบ"],
+      soft:["จินตนาการเชื่อมกับความเป็นไปได้จริง","ใส่ใจรายละเอียด","ทำงานร่วมกับทีมวิศวกรรม/การผลิต"],
+      path:"จบออกแบบผลิตภัณฑ์หรือวิศวกรรม → ฝึกงานกับแบรนด์หรือโรงงานผลิตสินค้า → เป็นนักออกแบบผลิตภัณฑ์",
+      employers:"แบรนด์สินค้าอุปโภคบริโภคหรือโรงงานผลิตที่มีทีมออกแบบ",
+      skills:[["T+1 ปี","ฝึกร่างแบบและใช้โปรแกรม 3D เบื้องต้น"],["T+3 ปี","ทำต้นแบบผลิตภัณฑ์จริงอย่างน้อย 1 ชิ้น"],["T+5 ปี","ผลงานที่ผลิตจริงหรือวางขายได้"]],
+      firststep:"ลองร่างไอเดียปรับปรุงของใช้ใกล้ตัว 1 ชิ้นด้วยมือหรือแอปฟรี" },
+    { title:"สถาปนิก (Architect)", riasec:{A:.6,C:.4},
+      demand:"ปานกลาง มั่นคง", airisk:"ต่ำ", salaryMin:20000, salaryLabel:"฿20,000–35,000 (สูงขึ้นมากเมื่อมีใบอนุญาต) [ESTIMATE]",
+      hard:["การออกแบบและเขียนแบบสถาปัตยกรรม","โปรแกรม CAD/BIM เช่น AutoCAD หรือ Revit","ความเข้าใจโครงสร้างและวัสดุอาคาร","กฎหมายควบคุมอาคาร"],
+      soft:["จินตนาการเชิงพื้นที่","ใส่ใจรายละเอียดและความแม่นยำ","สื่อสารกับลูกค้าและวิศวกรได้"],
+      path:"เรียนสถาปัตยกรรมศาสตร์ 5 ปี → ฝึกงานในบริษัทออกแบบ → สะสมชั่วโมงฝึกงานเพื่อสอบใบอนุญาตสถาปนิก",
+      employers:"บริษัทออกแบบสถาปัตยกรรม บริษัทพัฒนาอสังหาริมทรัพย์",
+      skills:[["T+1 ปี","ฝึกเขียนแบบและใช้โปรแกรม CAD เบื้องต้น"],["T+3 ปี","ฝึกงานในบริษัทออกแบบจริงอย่างน้อย 1 โปรเจกต์"],["T+5 ปี","ใบอนุญาตประกอบวิชาชีพสถาปัตยกรรม"]],
+      firststep:"ลองร่างแบบห้องในฝันของตัวเอง 1 ห้องด้วยมือหรือโปรแกรมฟรี" },
+    { title:"โปรดิวเซอร์เพลง/นักออกแบบเสียง (Music Producer / Sound Designer)", riasec:{A:.7,I:.3},
+      demand:"ปานกลาง (อุตสาหกรรมสตรีมมิ่งและคอนเทนต์เติบโต)", airisk:"ปานกลาง", salaryMin:15000, salaryLabel:"฿15,000–30,000+ (แปรผันตามผลงาน) [ESTIMATE]",
+      hard:["การใช้โปรแกรมผลิตเพลง (DAW) เช่น FL Studio หรือ Ableton","ทฤษฎีดนตรีเบื้องต้น","การมิกซ์และมาสเตอร์เสียง","ความเข้าใจแพลตฟอร์มสตรีมมิ่ง"],
+      soft:["หูดนตรีที่ดีและความคิดสร้างสรรค์","อดทนกับการปรับแก้งานซ้ำ ๆ","รับ feedback จากลูกค้า/ศิลปินได้"],
+      path:"ฝึกผลิตเพลงด้วยตัวเองจากโปรแกรมฟรี → สร้างผลงานสะสมและปล่อยลงแพลตฟอร์ม → รับงานผลิตเพลงหรือทำงานร่วมกับค่ายเพลง",
+      employers:"ค่ายเพลง สตูดิโอเสียง หรือทำงานอิสระ",
+      skills:[["T+1 ปี","ฝึกใช้โปรแกรมผลิตเพลงฟรีเบื้องต้น"],["T+3 ปี","ผลิตเพลงหรือผลงานเสียงที่ปล่อยจริงอย่างน้อย 1 ชิ้น"],["T+5 ปี","ผลงานที่มีคนฟังจริงหรือรับงานผลิตเพลงต่อเนื่อง"]],
+      firststep:"ลองใช้โปรแกรมผลิตเพลงฟรี 1 ตัว ทำเมโลดี้สั้น ๆ 30 วินาที" },
+
+    { title:"พยาบาลวิชาชีพ (Registered Nurse)", riasec:{S:.7,I:.3},
+      demand:"สูง (ขาดแคลนบุคลากรทางการแพทย์)", airisk:"ต่ำ", salaryMin:18000, salaryLabel:"฿18,000–28,000",
+      hard:["ความรู้ทางการแพทย์/การพยาบาล","การปฐมพยาบาลและดูแลผู้ป่วย","การใช้เครื่องมือทางการแพทย์","การบันทึกและรายงานทางคลินิก"],
+      soft:["ใจเย็น รับมือความกดดันได้","เห็นอกเห็นใจผู้ป่วย","ทำงานเป็นทีมในสถานการณ์เร่งด่วน"],
+      path:"เรียนพยาบาลศาสตร์ 4 ปี → ฝึกปฏิบัติในโรงพยาบาล → สอบใบประกอบวิชาชีพและเริ่มงานจริง",
+      employers:"โรงพยาบาลรัฐและเอกชน หรือหน่วยงานสาธารณสุข",
+      skills:[["T+1 ปี","วิชาแกนชีววิทยา/เคมีให้แน่น"],["T+3 ปี","ฝึกปฏิบัติในสถานพยาบาลจริง"],["T+5 ปี","ใบประกอบวิชาชีพพยาบาล"]],
+      firststep:"ลองพูดคุยกับพยาบาลหรือบุคลากรทางการแพทย์ที่รู้จัก 1 คน ถามว่างานจริงเป็นอย่างไร" },
+    { title:"ครู / นักออกแบบการเรียนรู้ (Teacher / Learning Designer)", riasec:{S:.8,A:.2},
+      demand:"คงที่ มั่นคง", airisk:"ต่ำ", salaryMin:15000, salaryLabel:"฿15,000–25,000",
+      hard:["ความรู้เนื้อหาวิชาที่สอน","การออกแบบบทเรียนและกิจกรรม","การใช้สื่อการสอนดิจิทัล","การประเมินผลผู้เรียน"],
+      soft:["อดทนและใจเย็นกับผู้เรียน","สื่อสารให้เข้าใจง่าย","ปรับตัวตามผู้เรียนแต่ละแบบ"],
+      path:"เรียนครุศาสตร์/ศึกษาศาสตร์หรือสาขาที่สอน → ฝึกสอนในโรงเรียน → สอบใบประกอบวิชาชีพครูและเริ่มสอนจริง",
+      employers:"โรงเรียนรัฐและเอกชน หรือแพลตฟอร์มการศึกษาออนไลน์",
+      skills:[["T+1 ปี","ฝึกอธิบายเนื้อหาที่ถนัดให้คนอื่นเข้าใจ"],["T+3 ปี","ฝึกสอนหรือเป็นติวเตอร์จริง"],["T+5 ปี","ใบประกอบวิชาชีพครูหรือผลงานการสอนที่วัดผลได้"]],
+      firststep:"ลองสอนหรืออธิบายเรื่องที่ถนัด 1 เรื่องให้เพื่อนหรือน้องฟัง แล้วสังเกตว่าเขาเข้าใจไหม" },
+    { title:"นักจิตวิทยาการปรึกษา (Counseling Psychologist)", riasec:{S:.8,I:.2},
+      demand:"กำลังเติบโต (ความตระหนักด้านสุขภาพจิตเพิ่มขึ้น)", airisk:"ต่ำ", salaryMin:18000, salaryLabel:"฿18,000–30,000 [ESTIMATE]",
+      hard:["ทฤษฎีทางจิตวิทยา","ทักษะการฟังและตั้งคำถาม","จริยธรรมและขอบเขตวิชาชีพ","การประเมินเบื้องต้น"],
+      soft:["ฟังอย่างไม่ตัดสิน","ควบคุมอารมณ์ตัวเองได้ดี","รักษาความลับและขอบเขตวิชาชีพ"],
+      path:"เรียนจิตวิทยา → ฝึกงานภายใต้การดูแลของนักจิตวิทยาที่มีใบอนุญาต → ทำงานในสถานศึกษาหรือหน่วยงานที่เกี่ยวข้อง",
+      employers:"หน่วยแนะแนวในสถานศึกษา คลินิกจิตวิทยา หรือหน่วยงานสาธารณสุข",
+      skills:[["T+1 ปี","อ่านพื้นฐานจิตวิทยาทั่วไป"],["T+3 ปี","ฝึกงานภายใต้การดูแลของผู้เชี่ยวชาญ"],["T+5 ปี","ใบอนุญาตหรือการรับรองทางวิชาชีพ"]],
+      firststep:"ลองอ่านบทความพื้นฐานเรื่องการฟังอย่างเข้าใจ (active listening) 1 เรื่อง" },
+    { title:"นักสังคมสงเคราะห์ (Social Worker)", riasec:{S:.8,E:.2},
+      demand:"ปานกลาง-สูง (ความต้องการงานสังคมสงเคราะห์เพิ่มขึ้น)", airisk:"ต่ำ", salaryMin:16000, salaryLabel:"฿16,000–26,000 [ESTIMATE]",
+      hard:["ความรู้ด้านสวัสดิการสังคมและกฎหมายที่เกี่ยวข้อง","การประเมินและวางแผนช่วยเหลือรายกรณี","การประสานงานกับหน่วยงานภาครัฐ","ทักษะการให้คำปรึกษาเบื้องต้น"],
+      soft:["เห็นอกเห็นใจโดยไม่ตัดสิน","อดทนกับกระบวนการที่ใช้เวลานาน","ทำงานร่วมกับหลายหน่วยงาน"],
+      path:"เรียนสังคมสงเคราะห์ศาสตร์หรือสาขาที่เกี่ยวข้อง → ฝึกงานกับหน่วยงานสวัสดิการสังคม → เป็นนักสังคมสงเคราะห์ที่ดูแลเคสจริง",
+      employers:"หน่วยงานรัฐด้านสวัสดิการสังคม มูลนิธิ หรือ NGO",
+      skills:[["T+1 ปี","อ่านพื้นฐานสวัสดิการสังคมและสิทธิเด็ก/ผู้สูงอายุ"],["T+3 ปี","ฝึกงานกับหน่วยงานสวัสดิการสังคมจริง"],["T+5 ปี","ใบอนุญาตหรือประสบการณ์ดูแลเคสที่วัดผลได้"]],
+      firststep:"ลองอาสาสมัครกับมูลนิธิหรือกิจกรรมช่วยเหลือสังคมใกล้บ้าน 1 ครั้ง" },
+    { title:"นักพัฒนาบุคลากร/HR (People Development / HR Specialist)", riasec:{S:.5,E:.5},
+      demand:"ปานกลาง มั่นคง", airisk:"ปานกลาง", salaryMin:18000, salaryLabel:"฿18,000–32,000 [ESTIMATE]",
+      hard:["การออกแบบหลักสูตรฝึกอบรม","พื้นฐานกฎหมายแรงงาน","การประเมินผลการปฏิบัติงาน","การใช้เครื่องมือ HR/HRIS เบื้องต้น"],
+      soft:["สื่อสารและไกล่เกลี่ยได้ดี","เข้าใจคนหลากหลายรูปแบบ","รักษาความลับและความเป็นกลาง"],
+      path:"จบบริหารทรัพยากรมนุษย์หรือสาขาที่เกี่ยวข้อง → ฝึกงานในทีม HR → เป็นเจ้าหน้าที่พัฒนาบุคลากรที่ดูแลหลักสูตรจริง",
+      employers:"ฝ่ายทรัพยากรบุคคลในองค์กรทุกขนาด",
+      skills:[["T+1 ปี","ฝึกจัดกิจกรรมหรือ workshop เล็ก ๆ ให้เพื่อน"],["T+3 ปี","ฝึกงานในทีม HR หรือ L&D จริง"],["T+5 ปี","หลักสูตรหรือโปรแกรมพัฒนาบุคลากรที่วัดผลได้จริง"]],
+      firststep:"ลองออกแบบ workshop สั้น 30 นาทีสอนทักษะที่ถนัดให้เพื่อน 1 ครั้ง" },
+
+    { title:"นักการตลาดดิจิทัล (Digital Marketing Manager)", riasec:{E:.6,A:.4},
+      demand:"ปานกลาง กำลังเติบโต", airisk:"ปานกลาง", salaryMin:18000, salaryLabel:"฿18,000–30,000",
+      hard:["การวางแผนแคมเปญโฆษณาดิจิทัล","การวิเคราะห์ข้อมูลการตลาดเบื้องต้น","การใช้เครื่องมือโฆษณาออนไลน์เบื้องต้น","การเขียนคอนเทนต์เชิงการตลาด"],
+      soft:["ไอเดียเยอะ ปรับตามเทรนด์ได้ไว","เจรจาต่อรองและนำเสนอ","ทำงานภายใต้เป้าหมายที่วัดผลได้"],
+      path:"ฝึกทำแคมเปญเล็ก ๆ ด้วยตัวเอง → ฝึกงานในทีมการตลาด → เป็นนักการตลาดดิจิทัลที่ดูแลแคมเปญจริง",
+      employers:"ทีมการตลาดในบริษัทสินค้าอุปโภคบริโภค อีคอมเมิร์ซ หรือเอเจนซี่โฆษณา",
+      skills:[["T+1 ปี","ฝึกใช้เครื่องมือโฆษณาดิจิทัลเบื้องต้น"],["T+3 ปี","ฝึกงานหรือทำแคมเปญจริงอย่างน้อย 1 แคมเปญ"],["T+5 ปี","ผลงานที่วัดผลได้จริง เช่น ยอดขายหรือ engagement"]],
+      firststep:"ลองวางแผนแคมเปญโฆษณาสมมติ 1 แคมเปญสำหรับสินค้าที่ชอบ แล้วเขียนออกมาเป็นข้อ ๆ" },
+    { title:"ผู้จัดการผลิตภัณฑ์ (Product Manager)", riasec:{E:.5,I:.3,C:.2},
+      demand:"สูง", airisk:"ต่ำ", salaryMin:30000, salaryLabel:"฿30,000–60,000",
+      hard:["การวิเคราะห์ความต้องการผู้ใช้","การจัดลำดับความสำคัญของงาน (prioritization)","พื้นฐานข้อมูล/metrics","การสื่อสารกับทีมเทคนิคและทีมธุรกิจ"],
+      soft:["ตัดสินใจภายใต้ข้อมูลไม่ครบ","ประสานงานคนหลายฝ่าย","มองภาพรวมและรายละเอียดพร้อมกัน"],
+      path:"เริ่มจากงานวิเคราะห์ธุรกิจหรือพัฒนาผลิตภัณฑ์ → สะสมประสบการณ์ทำงานร่วมกับทีมเทคนิค → เป็นผู้จัดการผลิตภัณฑ์",
+      employers:"ทีมผลิตภัณฑ์ในบริษัทเทคโนโลยีหรือสตาร์ทอัพ",
+      skills:[["T+1 ปี","ฝึกวิเคราะห์ปัญหาและเขียนสรุปให้กระชับ"],["T+3 ปี","มีประสบการณ์ทำงานร่วมกับทีมพัฒนาผลิตภัณฑ์จริง"],["T+5 ปี","ผลงานผลิตภัณฑ์ที่ตัดสินใจและวัดผลได้จริง"]],
+      firststep:"เลือกแอปที่ใช้บ่อย 1 แอป แล้วลองเขียนว่าจะปรับปรุงอะไร 3 ข้อ และเพราะอะไร" },
+    { title:"ผู้ประกอบการ / เจ้าของธุรกิจ (Entrepreneur)", riasec:{E:.8,A:.2},
+      demand:"ขึ้นอยู่กับไอเดียและตลาด", airisk:"แปรผันตามธุรกิจ", salaryMin:0, salaryLabel:"ไม่คงที่ ขึ้นอยู่กับธุรกิจ",
+      hard:["พื้นฐานการเงินและบัญชีธุรกิจ","การขายและเจรจาต่อรอง","การวางแผนธุรกิจเบื้องต้น (Lean Canvas)","การตลาดเบื้องต้น"],
+      soft:["ทนต่อความไม่แน่นอนได้สูง","กล้าตัดสินใจและรับผิดชอบผลลัพธ์","มีแรงผลักดันตัวเองสูง"],
+      path:"เริ่มจากโปรเจกต์เล็ก ๆ หรือธุรกิจขนาดเล็กตั้งแต่วัยเรียน → เรียนรู้จากความผิดพลาดจริง → ขยายเป็นธุรกิจที่ใหญ่ขึ้นตามประสบการณ์",
+      employers:"ไม่มีนายจ้างโดยตรง — เป็นเจ้าของกิจการเองหรือร่วมก่อตั้งกับทีม",
+      skills:[["T+1 ปี","ลองทำธุรกิจเล็ก ๆ หรือขายของจริง 1 อย่าง"],["T+3 ปี","เรียนรู้จากรอบลองผิดลองถูกอย่างน้อย 1 รอบ"],["T+5 ปี","ธุรกิจที่มีลูกค้าจริงและรายได้ต่อเนื่อง"]],
+      firststep:"ลองขายของหรือบริการเล็ก ๆ ให้คนใกล้ตัว 1 อย่างภายในเดือนนี้ แม้จะเล็กมากก็ได้" },
+    { title:"ผู้จัดการฝ่ายขาย/พัฒนาธุรกิจ (Sales / Business Development Manager)", riasec:{E:.7,C:.3},
+      demand:"ปานกลาง-สูง (ทุกธุรกิจต้องการทีมขาย)", airisk:"ปานกลาง", salaryMin:18000, salaryLabel:"฿18,000–35,000+ (มักมีค่าคอมมิชชัน) [ESTIMATE]",
+      hard:["เทคนิคการขายและเจรจาต่อรอง","การวิเคราะห์เป้าหมายและ pipeline ลูกค้า","การใช้ระบบ CRM เบื้องต้น","การนำเสนอผลิตภัณฑ์/บริการ"],
+      soft:["มนุษยสัมพันธ์ดี สร้างความไว้ใจได้ไว","ทนต่อการถูกปฏิเสธ","ขับเคลื่อนด้วยเป้าหมาย"],
+      path:"เริ่มจากตำแหน่งขายระดับเริ่มต้น → สะสมยอดขายและความสัมพันธ์ลูกค้า → เป็นผู้จัดการฝ่ายขายหรือพัฒนาธุรกิจ",
+      employers:"ทีมขายในบริษัททุกอุตสาหกรรม โดยเฉพาะ B2B และเทคโนโลยี",
+      skills:[["T+1 ปี","ฝึกเทคนิคการนำเสนอและเจรจาพื้นฐาน"],["T+3 ปี","ทำยอดขายจริงในตำแหน่งเริ่มต้นอย่างน้อย 1 ปี"],["T+5 ปี","ผลงานยอดขายที่วัดผลได้และทีมที่ดูแล"]],
+      firststep:"ลองเสนอขายไอเดียหรือของบางอย่างให้คนที่ไม่รู้จัก 1 คนภายในสัปดาห์นี้" },
+    { title:"นายหน้า/ที่ปรึกษาอสังหาริมทรัพย์ (Real Estate Agent / Consultant)", riasec:{E:.6,S:.4},
+      demand:"ปานกลาง (ผันตามภาวะตลาดอสังหาฯ)", airisk:"ปานกลาง", salaryMin:15000, salaryLabel:"ฐานเงินเดือน+คอมมิชชัน แปรผันสูง [ESTIMATE]",
+      hard:["ความรู้ตลาดอสังหาริมทรัพย์และกฎหมายที่เกี่ยวข้อง","การประเมินราคาทรัพย์สินเบื้องต้น","การตลาดอสังหาริมทรัพย์ออนไลน์","การเจรจาต่อรองกับผู้ซื้อ-ผู้ขาย"],
+      soft:["สร้างความไว้ใจกับลูกค้าได้ไว","อดทนกับรอบการขายที่ยาว","จัดการเวลาตัวเองดี (งานอิสระสูง)"],
+      path:"เริ่มจากผู้ช่วยนายหน้าหรือฝึกงานกับบริษัทอสังหาฯ → สะสมเครือข่ายลูกค้า → เป็นที่ปรึกษาอสังหาริมทรัพย์อิสระหรือในบริษัท",
+      employers:"บริษัทนายหน้าอสังหาริมทรัพย์ หรือทำงานอิสระ",
+      skills:[["T+1 ปี","ศึกษาตลาดอสังหาฯ ในพื้นที่ที่สนใจ"],["T+3 ปี","ฝึกงานหรือปิดดีลแรกกับบริษัทนายหน้า"],["T+5 ปี","เครือข่ายลูกค้าและยอดขายที่ต่อเนื่อง"]],
+      firststep:"ลองสำรวจราคาที่พักอาศัยในย่านที่สนใจ 3 แห่ง แล้วเปรียบเทียบปัจจัยที่ทำให้ราคาต่างกัน" },
+
+    { title:"นักวิเคราะห์การเงิน (Financial Analyst)", riasec:{C:.6,I:.4},
+      demand:"คงที่ มั่นคง", airisk:"ปานกลาง", salaryMin:20000, salaryLabel:"฿20,000–40,000",
+      hard:["การอ่านงบการเงิน","Excel ขั้นสูง/การสร้างแบบจำลองการเงิน","พื้นฐานเศรษฐศาสตร์/การลงทุน","การวิเคราะห์อัตราส่วนทางการเงิน"],
+      soft:["ละเอียด รอบคอบกับตัวเลข","สื่อสารข้อมูลการเงินให้เข้าใจง่าย","ทำงานภายใต้กำหนดเวลา"],
+      path:"จบบัญชี/การเงิน/เศรษฐศาสตร์ → ฝึกงานในทีมการเงินหรือธนาคาร → เป็นนักวิเคราะห์การเงิน",
+      employers:"ธนาคาร บริษัทหลักทรัพย์ หรือทีมการเงินขององค์กร",
+      skills:[["T+1 ปี","Excel ขั้นสูง + พื้นฐานบัญชี"],["T+3 ปี","ฝึกงานสายการเงินหรือธนาคาร"],["T+5 ปี","Certification เฉพาะทางด้านการเงิน"]],
+      firststep:"ลองอ่านงบการเงินของบริษัทที่สนใจ 1 บริษัท แล้วสรุปสิ่งที่เข้าใจ 3 ข้อ" },
+    { title:"ผู้เชี่ยวชาญโลจิสติกส์ / ซัพพลายเชน (Supply Chain Specialist)", riasec:{C:.6,E:.4},
+      demand:"สูง (ภาคโลจิสติกส์ขยายตัวตามการค้า)", airisk:"ปานกลาง", salaryMin:20000, salaryLabel:"฿20,000–35,000 [ESTIMATE]",
+      hard:["การวางแผนสต๊อกและคลังสินค้า","Excel/ระบบ ERP เบื้องต้น","พื้นฐานการนำเข้า-ส่งออก","การวิเคราะห์ต้นทุนโลจิสติกส์"],
+      soft:["จัดการหลายงานพร้อมกันได้","แก้ปัญหาเฉพาะหน้าเมื่อของขาด/ล่าช้า","ประสานงานกับหลายฝ่าย"],
+      path:"จบโลจิสติกส์/บริหารธุรกิจ → ฝึกงานในคลังสินค้าหรือทีมจัดซื้อ → เป็นผู้เชี่ยวชาญด้านซัพพลายเชน",
+      employers:"บริษัทโลจิสติกส์ อีคอมเมิร์ซ หรือโรงงานผลิต",
+      skills:[["T+1 ปี","พื้นฐาน Excel และการวางแผนสต๊อก"],["T+3 ปี","ฝึกงานในคลังสินค้าหรือทีมจัดซื้อจริง"],["T+5 ปี","ความเชี่ยวชาญด้านระบบซัพพลายเชนหรือ ERP"]],
+      firststep:"ลองศึกษาว่าสินค้าที่ซื้อออนไลน์บ่อย ๆ เดินทางมาถึงมือได้อย่างไร แล้วเขียนเป็นขั้นตอน" },
+    { title:"นักบัญชี (Accountant)", riasec:{C:.8,I:.2},
+      demand:"คงที่ มั่นคง (ทุกธุรกิจต้องการ)", airisk:"ปานกลาง", salaryMin:18000, salaryLabel:"฿18,000–30,000",
+      hard:["หลักการบัญชีและมาตรฐานรายงานทางการเงิน","การใช้โปรแกรมบัญชี","ภาษีเบื้องต้น","ความละเอียดถูกต้องของตัวเลข"],
+      soft:["มีระเบียบวินัยสูง","ซื่อสัตย์และรอบคอบ","ทำงานตามกำหนดเวลาปิดบัญชี"],
+      path:"เรียนบัญชี → ฝึกงานในสำนักงานบัญชีหรือฝ่ายบัญชีองค์กร → สอบใบอนุญาตผู้ทำบัญชี/ผู้สอบบัญชี",
+      employers:"สำนักงานบัญชี หรือบริษัททุกขนาดที่มีฝ่ายบัญชี",
+      skills:[["T+1 ปี","พื้นฐานบัญชีให้แน่น"],["T+3 ปี","ฝึกงานในฝ่ายบัญชีหรือสำนักงานบัญชีจริง"],["T+5 ปี","ใบอนุญาตผู้ทำบัญชี หรือเส้นทางสู่ผู้สอบบัญชี (CPA)"]],
+      firststep:"ลองทำบัญชีรายรับ-รายจ่ายของตัวเองอย่างละเอียด 1 เดือน" },
+    { title:"นักคณิตศาสตร์ประกันภัย (Actuary)", riasec:{C:.6,I:.4},
+      demand:"ปานกลาง-สูง (ขาดแคลนบุคลากรเฉพาะทางในไทย)", airisk:"ต่ำ", salaryMin:25000, salaryLabel:"฿25,000–45,000 (สูงขึ้นมากเมื่อผ่านสอบวิชาชีพ) [ESTIMATE]",
+      hard:["คณิตศาสตร์ประกันภัยและสถิติขั้นสูง","การสอบวิชาชีพนักคณิตศาสตร์ประกันภัย (actuarial exams)","Excel/โปรแกรมวิเคราะห์ความเสี่ยง","ความเข้าใจผลิตภัณฑ์ประกันภัย"],
+      soft:["ความอดทนสูง (สอบวิชาชีพใช้เวลาหลายปี)","วิเคราะห์เชิงตัวเลขละเอียดมาก","สื่อสารความเสี่ยงให้ผู้บริหารเข้าใจ"],
+      path:"จบคณิตศาสตร์ประกันภัย/สถิติ → เข้าทำงานในบริษัทประกันเป็นนักคณิตศาสตร์ประกันภัยฝึกหัด → สอบผ่านวิชาชีพทีละขั้นจนได้คุณวุฒิเต็ม",
+      employers:"บริษัทประกันชีวิตและประกันวินาศภัย",
+      skills:[["T+1 ปี","คณิตศาสตร์และสถิติขั้นสูงให้แน่นมาก"],["T+3 ปี","เริ่มสอบวิชาชีพ actuarial ขั้นต้น + ทำงานฝึกหัดในบริษัทประกัน"],["T+5 ปี","สอบผ่านหลายวิชาชีพและเลื่อนตำแหน่งนักคณิตศาสตร์ประกันภัย"]],
+      firststep:"ลองหาข้อมูลเกี่ยวกับการสอบวิชาชีพนักคณิตศาสตร์ประกันภัยในไทย 1 เรื่อง" },
+    { title:"เจ้าหน้าที่กำกับดูแล/บริหารความเสี่ยง (Compliance / Risk Officer)", riasec:{C:.7,I:.3},
+      demand:"ปานกลาง-สูง (กฎระเบียบทางการเงินเข้มงวดขึ้น)", airisk:"ปานกลาง", salaryMin:22000, salaryLabel:"฿22,000–38,000 [ESTIMATE]",
+      hard:["ความเข้าใจกฎระเบียบและกฎหมายที่เกี่ยวข้อง","การประเมินและบริหารความเสี่ยง","การเขียนรายงานเชิงกำกับดูแล","ความละเอียดในการตรวจสอบเอกสาร"],
+      soft:["ยึดมั่นในหลักการและจริยธรรม","สื่อสารข้อกำหนดที่ซับซ้อนให้เข้าใจง่าย","กล้าทักท้วงเมื่อพบความเสี่ยง"],
+      path:"จบกฎหมาย/บัญชี/การเงิน → ฝึกงานในทีมกำกับดูแลหรือตรวจสอบภายใน → เป็นเจ้าหน้าที่กำกับดูแลหรือบริหารความเสี่ยง",
+      employers:"ธนาคาร บริษัทหลักทรัพย์ หรือองค์กรที่มีหน่วยกำกับดูแล",
+      skills:[["T+1 ปี","พื้นฐานกฎหมายธุรกิจและการเงิน"],["T+3 ปี","ฝึกงานในทีมกำกับดูแลหรือตรวจสอบภายในจริง"],["T+5 ปี","Certification เฉพาะทางด้าน compliance หรือ risk management"]],
+      firststep:"ลองอ่านข่าวกฎระเบียบทางการเงินที่ประกาศใหม่ 1 เรื่อง แล้วสรุปว่ากระทบใครบ้าง" }
+  ];
+
+  /* ==================================================================
+     MIND MAP — learning-source lookup + derived branches
+     ================================================================== */
+  var LEARN_SOURCES = [
+    [["excel","spreadsheet"], "คอร์สออนไลน์ฟรี (เช่น Coursera/YouTube) + ฝึกทำกับข้อมูลตัวอย่างจริง"],
+    [["python","โค้ด","เขียนโปรแกรม","automate"], "คอร์สเขียนโปรแกรมพื้นฐานฟรี เช่น freeCodeCamp หรือคลิปสอน Python เบื้องต้นบน YouTube"],
+    [["sql","ฐานข้อมูล"], "คอร์สออนไลน์ฟรีเรื่องฐานข้อมูลเบื้องต้น แล้วฝึกกับชุดข้อมูลเปิดจริง"],
+    [["figma","ux","ออกแบบ","wireframe","prototype"], "Canva Design School (ฟรี) หรือคลิปสอนพื้นฐาน Figma บน YouTube"],
+    [["cad","3d","ร่างแบบ"], "คลิปสอนโปรแกรม CAD เบื้องต้น หรือชมรมสะเต็ม/หุ่นยนต์ในโรงเรียน"],
+    [["ไฟฟ้า","กลศาสตร์","มอเตอร์","แบตเตอรี่"], "วิชาฟิสิกส์ในโรงเรียน + คลิปอธิบายกลไกพื้นฐานบน YouTube"],
+    [["ภาษาอังกฤษ","english"], "แอปฝึกภาษาฟรี เช่น Duolingo + อ่านบทความภาษาอังกฤษสั้น ๆ ทุกวัน"],
+    [["เขียน","essay","เล่าเรื่อง","บท"], "ฝึกเขียนสม่ำเสมอ แล้วขอ feedback จากครูภาษาไทย/อังกฤษ"],
+    [["ตัดต่อ","วิดีโอ","คอนเทนต์","แพลตฟอร์ม"], "แอปตัดต่อฟรีบนมือถือ (เช่น CapCut) + คลิปสอนตัดต่อพื้นฐาน"],
+    [["สถิติ","ข้อมูล","วิเคราะห์","dashboard"], "คอร์สสถิติเบื้องต้นออนไลน์ฟรี + ฝึกกับชุดข้อมูลเปิดจากภาครัฐ"],
+    [["บัญชี","การเงิน","งบการเงิน","ภาษี"], "วิชาบัญชีเบื้องต้นในโรงเรียน หรือคอร์สบัญชีเบื้องต้นออนไลน์ฟรี"],
+    [["ชีววิทยา","เคมี","การแพทย์","พยาบาล","คลินิก"], "วิชาชีววิทยา/เคมีในโรงเรียน + สารคดีวิทยาศาสตร์ที่น่าเชื่อถือ"],
+    [["จิตวิทยา","การฟัง"], "หนังสือจิตวิทยาเบื้องต้น หรือคอร์สออนไลน์ฟรีเรื่องจิตวิทยาเบื้องต้น"],
+    [["สอน","บทเรียน","ผู้เรียน"], "ลองฝึกสอนพิเศษน้องหรือเพื่อน + สังเกตครูที่สอนเก่งว่าอธิบายอย่างไร"],
+    [["การตลาด","โฆษณา","แคมเปญ"], "Google Digital Garage (ฟรี) หรือคอร์สการตลาดดิจิทัลเบื้องต้นออนไลน์"],
+    [["ธุรกิจ","lean canvas","ผู้ประกอบการ","ขาย"], "ลองทำธุรกิจเล็ก ๆ จริงด้วยตัวเอง + อ่านพื้นฐาน Lean Canvas"],
+    [["นำเสนอ","โน้มน้าว","เจรจา","ผู้นำ"], "ฝึกพูดในที่ชุมนุมหรือกิจกรรมโรงเรียน เช่น การโต้วาทีหรือชมรมผู้นำ"],
+    [["โลจิสติกส์","สต๊อก","erp","ซัพพลายเชน"], "คลิปอธิบายพื้นฐานโลจิสติกส์ + สังเกตกระบวนการส่งของออนไลน์ที่ใช้จริง"],
+    [["หุ่นยนต์","อัตโนมัติ","ควบคุม"], "ชุดคิทหุ่นยนต์เบื้องต้น หรือคอร์สออนไลน์ฟรีเรื่อง automation"],
+    [["การบิน","เครื่องยนต์","ไฮดรอลิก"], "คลิปสารคดีเรื่องเครื่องบิน + วิชาฟิสิกส์กลศาสตร์ในโรงเรียน"],
+    [["คณิตศาสตร์","ฟิสิกส์"], "วิชาคณิตศาสตร์/ฟิสิกส์ในโรงเรียน + แบบฝึกหัดเสริมออนไลน์ฟรี"]
+  ];
+  function learnFor(text){
+    var low = text.toLowerCase();
+    for(var i=0; i<LEARN_SOURCES.length; i++){
+      var kws = LEARN_SOURCES[i][0];
+      for(var k=0; k<kws.length; k++){ if(low.indexOf(kws[k]) !== -1){ return LEARN_SOURCES[i][1]; } }
+    }
+    return "ค้นหาคอร์สออนไลน์ฟรีเกี่ยวกับหัวข้อนี้ หรือถามครู/รุ่นพี่ในสายงานนี้โดยตรง";
+  }
+
+  var SUBJECT_BY_TYPE = {
+    R:"วิชาฟิสิกส์และการงานอาชีพ/ช่างพื้นฐาน", I:"วิชาคณิตศาสตร์และวิทยาศาสตร์",
+    A:"วิชาศิลปะและการออกแบบ", S:"วิชาชีววิทยาและสังคมศึกษา",
+    E:"วิชาสังคมศึกษาและเศรษฐศาสตร์เบื้องต้น", C:"วิชาคณิตศาสตร์และการบัญชีเบื้องต้น"
+  };
+
+  function deriveKnowledge(c){
+    var out = [c.skills[0][1]];
+    var topType = Object.keys(c.riasec).sort(function(a,b){ return c.riasec[b]-c.riasec[a]; })[0];
+    out.push("วิชาแกนในโรงเรียนที่เกี่ยวข้อง: " + SUBJECT_BY_TYPE[topType]);
+    return out;
+  }
+  function deriveExperience(c){
+    return [c.skills[1][1], c.skills[2][1], "ก้าวแรกที่ทำได้ใน 30 วัน: " + c.firststep];
+  }
+
+  function branchDesc(kind, name, careerTitle){
+    if(kind === "hard"){ return "ทักษะเชิงเทคนิคที่ต้องมี เพื่อทำงานสาย " + careerTitle + " ได้จริง"; }
+    if(kind === "soft"){ return "ความสามารถด้านการทำงานร่วมกับคนอื่นและจัดการตัวเอง ที่ช่วยให้ไปได้ไกลในสายนี้"; }
+    if(kind === "knowledge"){ return "พื้นฐานความรู้ที่ควรมีก่อนหรือระหว่างเรียนต่อสาย " + careerTitle; }
+    return "ประสบการณ์ที่ควรสะสม เพื่อพิสูจน์ว่าเส้นทางนี้ใช่สำหรับน้องจริง ๆ";
+  }
+
+  var mmOpen = false;
+  var elMindmap = document.getElementById("mindmap-page");
+  var elPage = document.querySelector(".page");
+
+  function openMindMap(c){
+    document.getElementById("mm-title").textContent = c.title;
+    document.getElementById("mm-salary").textContent = c.salaryLabel;
+    document.getElementById("mm-demand").textContent = c.demand;
+
+    var branches = [
+      { key:"knowledge", label:"ความรู้พื้นฐาน", items:deriveKnowledge(c) },
+      { key:"hard", label:"Hard Skills — ทักษะเชิงเทคนิค", items:c.hard },
+      { key:"soft", label:"Soft Skills — ความสามารถด้านคน/ตัวเอง", items:c.soft },
+      { key:"experience", label:"ประสบการณ์ที่ควรสะสม", items:deriveExperience(c) }
+    ];
+
+    var host = document.getElementById("mm-branches");
+    host.innerHTML = "";
+    branches.forEach(function(br){
+      var wrap = document.createElement("div");
+      wrap.className = "mm-branch";
+      wrap.innerHTML =
+        '<div class="mm-branch-head"><span class="mm-branch-dot"></span><h3>' + br.label + '</h3>' +
+        '<span class="mm-branch-count">' + br.items.length + ' หัวข้อ</span></div>';
+      var leaves = document.createElement("div");
+      leaves.className = "mm-leaves";
+
+      br.items.forEach(function(itemText, li){
+        var block = document.createElement("div");
+        block.className = "mm-leaf-block";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mm-leaf";
+        btn.setAttribute("aria-expanded", "false");
+        btn.innerHTML = '<span class="play-dot">▶</span><span>' + itemText + '</span>';
+
+        var panel = document.createElement("div");
+        panel.className = "mm-leaf-panel";
+        panel.innerHTML =
+          '<div class="mm-video">' +
+            '<div class="mm-thumb"><span class="playbtn">▶</span><span class="soon-tag">วิดีโอ • เร็ว ๆ นี้</span></div>' +
+            '<div class="mm-video-title">' + itemText + '</div>' +
+            '<div class="mm-video-desc">' + branchDesc(br.key, itemText, c.title) + '</div>' +
+            '<div class="mm-video-learn"><b>เรียนรู้ได้จาก:</b> ' + learnFor(itemText) + '</div>' +
+          '</div>';
+
+        btn.addEventListener("click", function(){
+          var isOpen = panel.classList.toggle("open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+
+        block.appendChild(btn);
+        block.appendChild(panel);
+        leaves.appendChild(block);
+      });
+
+      wrap.appendChild(leaves);
+      host.appendChild(wrap);
+    });
+
+    mmOpen = true;
+    elMindmap.classList.add("open");
+    elMindmap.setAttribute("aria-hidden", "false");
+    elPage.classList.add("locked");
+    elMindmap.scrollTop = 0;
+  }
+
+  function closeMindMap(){
+    mmOpen = false;
+    elMindmap.classList.remove("open");
+    elMindmap.setAttribute("aria-hidden", "true");
+    elPage.classList.remove("locked");
+  }
+  document.getElementById("mm-back").addEventListener("click", closeMindMap);
+
+  /* ==================================================================
+     RADAR CHART — reusable for the main result and saved profiles
+     ================================================================== */
+  function buildRadarMarkup(scores){
+    var cx = 130, cy = 130, R = 88;
+    function angle(i){ return -Math.PI/2 + i*(Math.PI*2/6); }
+    function pt(i, r){ var a = angle(i); return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; }
+    function ptsStr(r){ return TYPE_ORDER.map(function(_, i){ var p = pt(i, r); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+
+    var max = Math.max.apply(null, TYPE_ORDER.map(function(t){ return scores[t]; })) || 1;
+    var ranked = TYPE_ORDER.slice().sort(function(a, b){ return scores[b] - scores[a]; });
+    var topType = ranked[0];
+
+    var rings = [.25,.5,.75,1].map(function(f){ return '<polygon class="radar-ring" points="' + ptsStr(R*f) + '"/>'; }).join("");
+    var axes = TYPE_ORDER.map(function(_, i){ var p = pt(i, R); return '<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; }).join("");
+
+    var dataPts = TYPE_ORDER.map(function(t, i){ var r = R * Math.max(.12, scores[t]/max); return pt(i, r); });
+    var dataStr = dataPts.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    var dots = dataPts.map(function(p, i){
+      var t = TYPE_ORDER[i];
+      return '<circle class="radar-dot' + (t===topType ? " top" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (t===topType ? 5 : 3.5) + '"/>';
+    }).join("");
+
+    var LABEL_POS = [
+      {a:"middle", dx:0, dy:-8}, {a:"start", dx:6, dy:2}, {a:"start", dx:6, dy:14},
+      {a:"middle", dx:0, dy:22}, {a:"end", dx:-6, dy:14}, {a:"end", dx:-6, dy:2}
+    ];
+    var labels = TYPE_ORDER.map(function(t, i){
+      var p = pt(i, R);
+      var lp = LABEL_POS[i];
+      return '<text class="radar-label' + (t===topType ? " top" : "") + '" x="' + (p[0]+lp.dx).toFixed(1) + '" y="' + (p[1]+lp.dy).toFixed(1) + '" text-anchor="' + lp.a + '">' + t + '</text>';
+    }).join("");
+
+    var svg =
+      '<svg viewBox="0 0 260 260" class="radar-svg" role="img" aria-label="กราฟเรดาร์ความสนใจ 6 ด้าน">' +
+        rings + axes +
+        '<polygon class="radar-fill" points="' + dataStr + '"/>' +
+        dots + labels +
+      '</svg>';
+
+    var legend = ranked.map(function(t){
+      return '<div class="radar-legend-row' + (t===topType ? " top" : "") + '"><span>' + TYPE_LABEL[t] + '</span><span class="fig-num">' + scores[t] + '</span></div>';
+    }).join("");
+
+    return '<div class="radar-wrap">' + svg + '</div><div class="radar-legend">' + legend + '</div>';
+  }
+
+  /* ==================================================================
+     SAVED PROFILES — localStorage (this browser only)
+     ================================================================== */
+  var PROFILES_KEY = "runtang_saved_profiles_v1";
+  function loadProfiles(){
+    try{ return JSON.parse(localStorage.getItem(PROFILES_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function saveProfilesList(list){
+    try{ localStorage.setItem(PROFILES_KEY, JSON.stringify(list)); }
+    catch(e){ /* storage unavailable — fail silently, this is a prototype */ }
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function addProfile(name){
+    var list = loadProfiles();
+    var top3 = rankCareers().slice(0,3).map(function(e){
+      return { title:e.career.title, salaryLabel:e.career.salaryLabel, demand:e.career.demand };
+    });
+    list.unshift({
+      id: Date.now(),
+      name: (name && name.trim()) ? name.trim() : ("โปรไฟล์ " + new Date().toLocaleDateString("th-TH")),
+      savedAt: new Date().toISOString(),
+      scores: Object.assign({}, state.scores),
+      value: state.value,
+      income: state.income,
+      top3: top3
+    });
+    saveProfilesList(list);
+    return list;
+  }
+
+  var elProfilePage = document.getElementById("profile-page");
+  function openProfilePage(){
+    renderProfileList();
+    elProfilePage.classList.add("open");
+    elProfilePage.setAttribute("aria-hidden", "false");
+    elPage.classList.add("locked");
+    elProfilePage.scrollTop = 0;
+  }
+  function closeProfilePage(){
+    elProfilePage.classList.remove("open");
+    elProfilePage.setAttribute("aria-hidden", "true");
+    elPage.classList.remove("locked");
+  }
+  document.getElementById("nav-profile-btn").addEventListener("click", openProfilePage);
+  document.getElementById("profile-back").addEventListener("click", closeProfilePage);
+
+  function renderProfileList(){
+    var host = document.getElementById("profile-list-host");
+    var profiles = loadProfiles();
+    host.innerHTML = "";
+
+    if(!profiles.length){
+      host.innerHTML =
+        '<div class="profile-empty">' +
+          '<div class="profile-empty-h">ยังไม่มีโปรไฟล์ที่บันทึกไว้</div>' +
+          '<p>ลองทำแบบทดสอบด้านล่างให้จบ แล้วกด "บันทึกเป็นโปรไฟล์" เพื่อเก็บผลลัพธ์ไว้ดูภายหลังในเบราว์เซอร์นี้</p>' +
+          '<button type="button" class="btn-primary" id="profile-empty-cta">ไปทำแบบทดสอบ</button>' +
+        '</div>';
+      document.getElementById("profile-empty-cta").addEventListener("click", function(){
+        closeProfilePage();
+        document.getElementById("quiz").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      });
+      return;
+    }
+
+    profiles.forEach(function(p){
+      var ranked = TYPE_ORDER.slice().sort(function(a,b){ return p.scores[b] - p.scores[a]; });
+      var top1 = ranked[0];
+      var dateStr = new Date(p.savedAt).toLocaleDateString("th-TH", {day:"numeric", month:"short", year:"numeric"});
+
+      var det = document.createElement("details");
+      det.className = "career-card";
+      var sum = document.createElement("summary");
+      sum.innerHTML =
+        '<span class="rank-badge">' + top1 + '</span>' +
+        '<span class="summary-body">' +
+          '<span class="summary-title">' + escapeHtml(p.name) + '</span>' +
+          '<span class="summary-sub">บันทึกเมื่อ ' + dateStr + ' · เด่นด้าน ' + TYPE_LABEL[top1] + '</span>' +
+        '</span>' +
+        '<span class="chev">▾</span>';
+      det.appendChild(sum);
+
+      var body = document.createElement("div");
+      body.className = "career-body";
+      var top3Html = p.top3.map(function(c, ci){
+        return '<div class="profile-top3-row"><b>' + (ci+1) + '.</b> ' + c.title + '<span class="profile-top3-meta">' + c.salaryLabel + '</span></div>';
+      }).join("");
+      body.innerHTML =
+        buildRadarMarkup(p.scores) +
+        '<div class="skillmap-h" style="margin-top:18px;">เส้นทางที่แนะนำตอนนั้น</div>' +
+        '<div class="profile-top3">' + top3Html + '</div>' +
+        '<button type="button" class="btn-secondary profile-del">ลบโปรไฟล์นี้</button>';
+      det.appendChild(body);
+
+      var delBtn = body.querySelector(".profile-del");
+      var confirming = false;
+      var confirmTimer = null;
+      delBtn.addEventListener("click", function(){
+        if(!confirming){
+          confirming = true;
+          delBtn.textContent = "แตะอีกครั้งเพื่อยืนยันการลบ";
+          delBtn.classList.add("danger");
+          confirmTimer = setTimeout(function(){
+            confirming = false;
+            delBtn.textContent = "ลบโปรไฟล์นี้";
+            delBtn.classList.remove("danger");
+          }, 3000);
+        } else {
+          clearTimeout(confirmTimer);
+          var list = loadProfiles().filter(function(x){ return x.id !== p.id; });
+          saveProfilesList(list);
+          renderProfileList();
+        }
+      });
+
+      host.appendChild(det);
+    });
+  }
+
+  var SITUATION_PHRASE = {
+    a:"น้องมีอาชีพในใจอยู่แล้ว และคำตอบวันนี้ช่วยยืนยันทิศทางนั้นได้ชัดขึ้น",
+    b:"น้องสนใจหลายอย่าง และข้อมูลวันนี้ช่วยตีกรอบให้แคบลงเหลือ 3 เส้นทางที่น่าจับตา",
+    c:"น้องยังไม่มีอาชีพในใจ และนี่คือจุดเริ่มต้นแรกที่พอจับต้องได้"
+  };
+  var VALUE_LABEL = { a:"ความมั่นคงทางการเงิน", b:"งานที่มีความหมาย ช่วยคนอื่นได้", c:"อิสระในการทำงานแบบตัวเอง", d:"สมดุลชีวิตและการทำงาน" };
+  var INCOME_MID = { a:17500, b:25000, c:32500 };
+  var INCOME_LABEL = { a:"15,000–20,000 บาท", b:"20,000–30,000 บาท", c:"30,000 บาทขึ้นไป" };
+
+  /* ==================================================================
+     STATE + FLOW
+     ================================================================== */
+  /* ================= adaptive engine: pick the next question from the pools ================= */
+  var state, history, pendingSnapshot, currentQuestion;
+  var participantName = "";
+
+  /* ==================================================================
+     CENTRAL SHEET — sends one row per completed quiz to a Google Apps
+     Script Web App (see google_apps_script_backend.gs + SETUP_INSTRUCTIONS.md).
+     This only works when this file is hosted OUTSIDE claude.ai (Artifacts
+     block outbound network calls) — paste your deployed /exec URL below.
+     ================================================================== */
+  var CENTRAL_SHEET_URL = "https://script.google.com/macros/s/AKfycbzHkDh_jw8rmtxSoJZ4jKnPFMPe7elCM8mzq2-TZW9m2VEGltpHKLYONN7rZI8RIL8/exec";
+
+  function sendResultToCentralSheet(){
+    var statusEl = document.getElementById("send-status");
+    var statusText = document.getElementById("send-status-text");
+    if(!statusEl) return;
+
+    if(!CENTRAL_SHEET_URL || CENTRAL_SHEET_URL.indexOf("PASTE_YOUR") === 0){
+      statusEl.className = "send-status";
+      statusText.textContent = "ยังไม่ได้ตั้งค่าระบบกลาง (CENTRAL_SHEET_URL) — ผลลัพธ์นี้ยังไม่ถูกส่งไปที่ไหน";
+      return;
+    }
+
+    var top3 = rankCareers().slice(0,3).map(function(e){ return { title:e.career.title, salaryLabel:e.career.salaryLabel, demand:e.career.demand }; });
+    var ranked = rankTypes(state.scores);
+    var payload = {
+      name: participantName || "(ไม่ระบุชื่อ)",
+      timestamp: new Date().toISOString(),
+      scores: state.scores,
+      top1: ranked[0], top2: ranked[1],
+      situation: state.situation, value: state.value, valueFollow: state.valueFollow,
+      income: state.income, support: state.support, constraintFollow: state.constraintFollow,
+      top3: top3
+    };
+
+    statusEl.className = "send-status pending";
+    statusText.textContent = "กำลังส่งผลลัพธ์ไปยังระบบกลางสำหรับผู้ดูแล...";
+
+    fetch(CENTRAL_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors", /* Apps Script Web Apps don't return CORS headers by default;
+                           no-cors still delivers the request, it just makes the
+                           response unreadable here — this is the standard pattern. */
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(){
+      statusEl.className = "send-status sent";
+      statusText.textContent = "ส่งผลลัพธ์ให้ผู้ดูแลระบบแล้ว";
+    }).catch(function(){
+      statusEl.className = "send-status";
+      statusText.textContent = "ส่งผลลัพธ์ไม่สำเร็จ (เช็คการเชื่อมต่ออินเทอร์เน็ตหรือ URL ระบบกลาง) — ผลลัพธ์ของน้องบนหน้านี้ยังใช้ได้ปกติ";
+    });
+  }
+
+  function freshState(){
+    return {
+      scores:{R:0,I:0,A:0,S:0,E:0,C:0},
+      situation:"a", value:"b", income:"a", support:"a", valueFollow:null, constraintFollow:null,
+      stage:"situation",
+      broadTypeIdx:0, broadWithin:0,
+      deepStep:0, deepTop1:null, deepTop2:null, deepSwitched:false, lastDeepScore:2,
+      skillsAsked:[], skillHits:[],
+      valuesStep:0, constraintsStep:0
+    };
+  }
+
+  function pickBroadQuestion(s){
+    while(s.broadTypeIdx < TYPE_ORDER.length){
+      var t = TYPE_ORDER[s.broadTypeIdx];
+      if(s.broadWithin < POOL_B[t].length){ return POOL_B[t][s.broadWithin]; }
+      s.broadTypeIdx += 1; s.broadWithin = 0;
+    }
+    return null;
+  }
+
+  function pickDeepQuestion(s){
+    if(s.deepStep === 0){
+      var ranked = rankTypes(s.scores);
+      s.deepTop1 = ranked[0]; s.deepTop2 = ranked[1];
+      return DEEP_BANK[s.deepTop1][0];
+    }
+    if(s.deepStep === 1){
+      if(s.lastDeepScore >= 1){ s.deepSwitched = false; return DEEP_BANK[s.deepTop1][1]; }
+      s.deepSwitched = true; return DEEP_BANK[s.deepTop2][0]; /* leader lost signal -> ask the runner-up's question instead */
+    }
+    if(s.deepStep === 2){
+      return s.deepSwitched ? DEEP_BANK[s.deepTop2][1] : DEEP_BANK[s.deepTop2][0];
+    }
+    return null;
+  }
+
+  function pickSkillQuestion(s){
+    if(s.skillsAsked.length === 0){ return SKILL_POOL[0]; }
+    if(s.skillsAsked.length < 3){
+      var ranked = rankTypes(s.scores);
+      var top1 = ranked[0], top2 = ranked[1];
+      var pool = SKILL_POOL.filter(function(sq){ return s.skillsAsked.indexOf(sq.id) === -1; });
+      pool.sort(function(a,b){
+        var av = (a.boostTypes.indexOf(top1)!==-1?2:0) + (a.boostTypes.indexOf(top2)!==-1?1:0);
+        var bv = (b.boostTypes.indexOf(top1)!==-1?2:0) + (b.boostTypes.indexOf(top2)!==-1?1:0);
+        return bv - av;
+      });
+      return pool[0];
+    }
+    return null;
+  }
+
+  function pickValueQuestion(s){
+    if(s.valuesStep === 0) return Q_VALUE_MAIN;
+    if(s.valuesStep === 1) return (s.value === "a") ? Q_VALUE_FOLLOW.a : (s.value === "b") ? Q_VALUE_FOLLOW.b : Q_VALUE_FOLLOW.cd;
+    return null;
+  }
+
+  function pickConstraintQuestion(s){
+    if(s.constraintsStep === 0) return Q_CONSTRAINT_INCOME;
+    if(s.constraintsStep === 1) return Q_CONSTRAINT_SUPPORT;
+    if(s.constraintsStep === 2){
+      var top1 = rankTypes(s.scores)[0];
+      if(top1 === "R") return Q_CONSTRAINT_FOLLOW.vocational;
+      if(s.situation === "a") return Q_CONSTRAINT_FOLLOW.autonomy;
+      return Q_CONSTRAINT_FOLLOW.geo;
+    }
+    return null;
+  }
+
+  function getNextQuestion(s){
+    var guard = 0;
+    while(guard++ < 60){
+      if(s.stage === "situation"){ s.stage = "broad"; return Q_SITUATION; }
+      if(s.stage === "broad"){ var q1=pickBroadQuestion(s); if(q1) return q1; s.stage="deep"; continue; }
+      if(s.stage === "deep"){ var q2=pickDeepQuestion(s); if(q2) return q2; s.stage="skills"; continue; }
+      if(s.stage === "skills"){ var q3=pickSkillQuestion(s); if(q3) return q3; s.stage="values"; continue; }
+      if(s.stage === "values"){ var q4=pickValueQuestion(s); if(q4) return q4; s.stage="constraints"; continue; }
+      if(s.stage === "constraints"){ var q5=pickConstraintQuestion(s); if(q5) return q5; s.stage="done"; continue; }
+      return null;
+    }
+    return null;
+  }
+
+  function applyAnswer(q, opt, s){
+    if(q.pool === "situation"){
+      s.situation = opt.key;
+    } else if(q.pool === "broad"){
+      s.scores[q.type] += opt.s;
+      var pool = POOL_B[q.type];
+      if(opt.s === 2 && s.broadWithin + 1 < pool.length){ s.broadWithin += 1; }
+      else { s.broadTypeIdx += 1; s.broadWithin = 0; }
+    } else if(q.pool === "deep"){
+      s.scores[q.type] += opt.s;
+      s.lastDeepScore = opt.s;
+      s.deepStep += 1;
+    } else if(q.pool === "skill"){
+      (opt.boost || []).forEach(function(t){ s.scores[t] += 1; });
+      if(opt.boost && opt.boost.length){ s.skillHits.push(q.text); }
+      s.skillsAsked.push(q.id);
+    } else if(q.pool === "value"){
+      if(q.part === "main"){ s.value = opt.key; s.valuesStep = 1; }
+      else { s.valueFollow = opt.key; s.valuesStep = 2; }
+    } else if(q.pool === "constraint"){
+      if(q.part === "income"){ s.income = opt.key; s.constraintsStep = 1; }
+      else if(q.part === "support"){ s.support = opt.key; s.constraintsStep = 2; }
+      else { s.constraintFollow = opt.key; s.constraintsStep = 3; }
+    }
+  }
+
+  state = freshState();
+  history = [];
+  currentQuestion = null;
+  pendingSnapshot = null;
+
+  var elIntro = document.getElementById("quiz-intro");
+  var elBody = document.getElementById("quiz-body");
+  var elResult = document.getElementById("result-card");
+  var elProgress = document.getElementById("progress-row");
+  var elStage = document.getElementById("q-stage");
+  var elCount = document.getElementById("q-count");
+  var elText = document.getElementById("q-text");
+  var elOpts = document.getElementById("opt-list");
+  var elBack = document.getElementById("q-back");
+
+  function buildProgress(){
+    elProgress.innerHTML = "";
+    STAGE_LIST.forEach(function(st){
+      var seg = document.createElement("div");
+      seg.className = "seg";
+      seg.appendChild(document.createElement("i"));
+      elProgress.appendChild(seg);
+    });
+  }
+  buildProgress();
+
+  function updateProgressUI(){
+    var curKey = currentQuestion ? POOL_TO_STAGE[currentQuestion.pool] : state.stage;
+    var curIdx = STAGE_LIST.map(function(st){ return st.key; }).indexOf(curKey);
+    var segs = elProgress.children;
+    for(var i=0; i<segs.length; i++){
+      segs[i].className = "seg" + (i < curIdx ? " done" : (i === curIdx ? " active" : ""));
+    }
+  }
+
+  function beginQuiz(){
+    state = freshState();
+    history = [];
+    showQuestion(getNextQuestion(state));
+  }
+
+  function showQuestion(q){
+    currentQuestion = q;
+    pendingSnapshot = JSON.parse(JSON.stringify(state));
+    renderQuestion();
+  }
+
+  document.getElementById("quiz-begin").addEventListener("click", function(){
+    participantName = document.getElementById("participant-name").value.trim();
+    elIntro.style.display = "none";
+    elBody.style.display = "block";
+    beginQuiz();
+  });
+
+  elBack.addEventListener("click", function(){
+    if(history.length === 0) return;
+    var entry = history.pop();
+    state = entry.snapshot;
+    showQuestion(entry.question);
+  });
+
+  function renderQuestion(){
+    var q = currentQuestion;
+    updateProgressUI();
+    elStage.textContent = q.stageLabel;
+    elCount.textContent = "คำถามที่ " + (history.length + 1);
+    elText.textContent = q.text;
+    elBack.disabled = history.length === 0;
+    elOpts.innerHTML = "";
+    var letters = ["ก","ข","ค","ง"];
+    q.opts.forEach(function(o, idx){
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      var span = document.createElement("span");
+      span.className = "letter";
+      span.textContent = letters[idx];
+      var txt = document.createElement("span");
+      txt.textContent = o.t;
+      b.appendChild(span);
+      b.appendChild(txt);
+      b.addEventListener("click", function(){ selectOption(o, b); });
+      elOpts.appendChild(b);
+    });
+  }
+
+  function selectOption(o, btnEl){
+    Array.prototype.forEach.call(elOpts.children, function(c){ c.classList.remove("selected"); });
+    btnEl.classList.add("selected");
+
+    var q = currentQuestion;
+    applyAnswer(q, o, state);
+    history.push({ question:q, snapshot:pendingSnapshot });
+
+    var delay = reduceMotion ? 0 : 380;
+    setTimeout(function(){
+      var next = getNextQuestion(state);
+      if(next){ showQuestion(next); }
+      else { finishQuiz(); }
+    }, delay);
+  }
+
+  /* ==================================================================
+     RESULT: chart + insight list + top-3 careers
+     ================================================================== */
+  function finishQuiz(){
+    var segs = elProgress.children;
+    for(var s=0; s<segs.length; s++){ segs[s].className = "seg done"; }
+    elBody.style.display = "none";
+
+    renderChart();
+    renderInsights();
+    renderCareers();
+    sendResultToCentralSheet();
+
+    elResult.classList.add("show");
+    elResult.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"start" });
+  }
+
+  function renderChart(){
+    var el = document.getElementById("r-chart");
+    el.innerHTML = buildRadarMarkup(state.scores);
+    var fillEl = el.querySelector(".radar-fill");
+    if(fillEl){
+      if(reduceMotion){
+        fillEl.style.transform = "scale(1)";
+      } else {
+        fillEl.style.transform = "scale(.05)";
+        setTimeout(function(){ fillEl.style.transform = "scale(1)"; }, 60);
+      }
+    }
+  }
+
+  function renderInsights(){
+    var ranked = TYPE_ORDER.slice().sort(function(a,b){ return state.scores[b] - state.scores[a]; });
+    var top1 = ranked[0], top2 = ranked[1];
+    var items = [];
+
+    items.push("<b>ความสนใจหลัก:</b> " + TYPE_LABEL[top1] + " — เป็นด้านที่คำตอบของน้องชี้ชัดที่สุดวันนี้");
+    items.push("<b>ความสนใจรอง:</b> " + TYPE_LABEL[top2] + " — เสริมและปรับทิศทางของความสนใจหลัก");
+
+    if(state.skillHits.length){
+      items.push("<b>ทักษะที่ส่งสัญญาณชัด:</b> จากคำตอบเรื่อง " + state.skillHits.join(", "));
+    } else {
+      items.push("<b>ทักษะ:</b> จากคำตอบวันนี้ยังไม่มีทักษะที่โดดเด่นเป็นพิเศษ — เป็นเรื่องปกติ ทักษะสร้างเพิ่มได้เสมอ");
+    }
+
+    items.push("<b>คุณค่าที่ให้ความสำคัญ:</b> " + VALUE_LABEL[state.value]);
+
+    var ranked3 = rankCareers().slice(0,1)[0];
+    var incomeNote = INCOME_MID[state.income] <= ranked3.career.salaryMin
+      ? "ใกล้เคียงหรือต่ำกว่าจุดเริ่มต้นของเส้นทางอันดับ 1 — เป้าหมายเงินเดือนของน้องสมเหตุสมผลกับเส้นทางนี้"
+      : "สูงกว่าจุดเริ่มต้นทั่วไปของเส้นทางอันดับ 1 เล็กน้อย ลองพิจารณาการเติบโตในสายงานช่วง 3–5 ปีข้างหน้าประกอบด้วย";
+    items.push("<b>เป้าหมายเงินเดือน:</b> ขั้นต่ำที่น้องตั้งไว้ (" + INCOME_LABEL[state.income] + ") " + incomeNote);
+
+    var ul = document.getElementById("r-insights");
+    ul.innerHTML = "";
+    items.forEach(function(html){
+      var li = document.createElement("li");
+      li.innerHTML = html;
+      ul.appendChild(li);
+    });
+  }
+
+  function rankCareers(){
+    var list = CAREERS.map(function(c){
+      var score = 0;
+      TYPE_ORDER.forEach(function(t){ if(c.riasec[t]){ score += c.riasec[t] * state.scores[t]; } });
+      return { career:c, score:score };
+    });
+    list.sort(function(a,b){ return b.score - a.score; });
+    return list;
+  }
+
+  function renderCareers(){
+    var top3 = rankCareers().slice(0,3);
+    var maxScore = top3[0].score || 1;
+    var wrap = document.getElementById("r-careers");
+    wrap.innerHTML = "";
+
+    top3.forEach(function(entry, idx){
+      var c = entry.career;
+      var pct = Math.max(18, Math.round((entry.score / maxScore) * 100));
+
+      var det = document.createElement("details");
+      det.className = "career-card";
+      if(idx === 0){ det.open = true; }
+
+      var sum = document.createElement("summary");
+      sum.innerHTML =
+        '<span class="rank-badge">' + (idx+1) + '</span>' +
+        '<span class="summary-body">' +
+          '<span class="summary-title">' + c.title + '</span>' +
+          '<span class="summary-sub">เงินเดือนเริ่มต้น ' + c.salaryLabel + ' · ความต้องการตลาด: ' + c.demand + '</span>' +
+          '<span class="match-track"><i style="width:' + pct + '%"></i></span>' +
+        '</span>' +
+        '<span class="chev">▾</span>';
+      det.appendChild(sum);
+
+      var body = document.createElement("div");
+      body.className = "career-body";
+      body.innerHTML =
+        '<div class="market-row">' +
+          '<div class="market-chip"><div class="k">ความต้องการตลาด</div><div class="v">' + c.demand + '</div></div>' +
+          '<div class="market-chip"><div class="k">ความเสี่ยงจาก AI</div><div class="v">' + c.airisk + '</div></div>' +
+          '<div class="market-chip"><div class="k">เงินเดือนเริ่มต้น</div><div class="v">' + c.salaryLabel + '</div></div>' +
+        '</div>' +
+        '<div class="skill-block-h">ทักษะที่ต้องมี (Hard skills)</div>' +
+        '<div class="chip-row">' + c.hard.map(function(h){ return '<span class="chip">' + h + '</span>'; }).join("") + '</div>' +
+        '<div class="skill-block-h">ความสามารถที่ต้องมี (Soft skills)</div>' +
+        '<div class="chip-row">' + c.soft.map(function(h){ return '<span class="chip soft">' + h + '</span>'; }).join("") + '</div>' +
+        '<div class="example-block"><b>เส้นทางตัวอย่าง (ภาพประกอบ ไม่ใช่บุคคลจริง)</b>' + c.path + '</div>' +
+        '<div class="example-block"><b>กลุ่มองค์กรที่มักจ้างตำแหน่งนี้</b>' + c.employers + ' (เป็นตัวอย่างกลุ่มอุตสาหกรรม ไม่ใช่การยืนยันตำแหน่งงานเปิดรับจริง)</div>' +
+        '<div class="skillmap-h">แผนที่ทักษะ 3 ระยะ</div>' +
+        '<div class="skillmap">' + c.skills.map(function(pair){
+          return '<div class="row"><div class="node"></div><div><div class="tlabel">' + pair[0] + '</div><div class="ttext">' + pair[1] + '</div></div></div>';
+        }).join("") + '</div>' +
+        '<div class="firststep"><div class="h">ก้าวแรกใน 30 วัน</div><p>' + c.firststep + '</p></div>' +
+        '<button type="button" class="btn-mindmap">🗺️ ดูแผนที่ทักษะแบบเต็ม</button>';
+      det.appendChild(body);
+
+      body.querySelector(".btn-mindmap").addEventListener("click", function(){ openMindMap(c); });
+
+      wrap.appendChild(det);
+    });
+  }
+
+  var elSaveOpen = document.getElementById("r-save-open");
+  var elSaveRow = document.getElementById("save-row");
+  var elSaveName = document.getElementById("save-name");
+  var elSaveHint = document.getElementById("save-hint");
+
+  elSaveOpen.addEventListener("click", function(){
+    var willShow = elSaveRow.style.display === "none";
+    elSaveRow.style.display = willShow ? "block" : "none";
+    elSaveHint.textContent = "";
+    if(willShow){
+      elSaveName.value = "โปรไฟล์ที่ " + (loadProfiles().length + 1);
+      elSaveName.focus();
+    }
+  });
+  document.getElementById("save-cancel").addEventListener("click", function(){
+    elSaveRow.style.display = "none";
+  });
+  document.getElementById("save-confirm").addEventListener("click", function(){
+    addProfile(elSaveName.value);
+    elSaveHint.textContent = "บันทึกโปรไฟล์แล้ว ดูได้ที่เมนู \"โปรไฟล์\" มุมขวาบน";
+    setTimeout(function(){ elSaveRow.style.display = "none"; }, 2200);
+  });
+
+  document.getElementById("r-restart").addEventListener("click", function(){
+    state = freshState();
+    history = [];
+    participantName = "";
+    document.getElementById("participant-name").value = "";
+    buildProgress();
+    elResult.classList.remove("show");
+    elSaveRow.style.display = "none";
+    var sendEl = document.getElementById("send-status");
+    if(sendEl){ sendEl.className = "send-status pending"; document.getElementById("send-status-text").textContent = "กำลังส่งผลลัพธ์ไปยังระบบกลางสำหรับผู้ดูแล..."; }
+    elIntro.style.display = "block";
+    document.getElementById("quiz").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+})();
+</script>
